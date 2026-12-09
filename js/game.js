@@ -89,6 +89,13 @@
     }
 
     bindUIEvents() {
+      // Keep menu keyboard focus index synchronized with pointer/tab focus
+      document.addEventListener('focusin', (evt) => {
+        if (this.state !== GAME_STATES.PLAYING && evt.target && evt.target.tagName === 'BUTTON') {
+          this.ui.syncFocusFromElement(this.state, evt.target);
+        }
+      });
+
       // Unlock Web Audio on first user interaction
       const unlockAudio = () => {
         this.audio.ensureContext();
@@ -495,11 +502,15 @@
             this.setState(GAME_STATES.MENU);
           }
         } else if (key === 'ArrowDown' || key === 'ArrowRight' || key === 's' || key === 'S') {
-          evt.preventDefault();
-          this.ui.moveMenuFocus(this.state, 1);
+          if (this.ui.getNavigableButtons(this.state).length > 1) {
+            evt.preventDefault();
+            this.ui.moveMenuFocus(this.state, 1);
+          }
         } else if (key === 'ArrowUp' || key === 'ArrowLeft' || key === 'w' || key === 'W') {
-          evt.preventDefault();
-          this.ui.moveMenuFocus(this.state, -1);
+          if (this.ui.getNavigableButtons(this.state).length > 1) {
+            evt.preventDefault();
+            this.ui.moveMenuFocus(this.state, -1);
+          }
         } else if (key === 'Enter') {
           // If native button already focused, let native click fire unless not focused
           const activeEl = document.activeElement;
