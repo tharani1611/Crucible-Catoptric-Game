@@ -232,6 +232,27 @@
         }
       });
 
+      // Footer Touch / Quick-Action Controls
+      const bindCtrl = (id, fn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          e.currentTarget.blur();
+          if (this.state !== GAME_STATES.PLAYING || !this.level || this.isCoreSequence || this.winPendingTimer > 0) return;
+          fn();
+        });
+      };
+      bindCtrl('btn-ctrl-prev', () => this.cycleInteractiveSelection(-1));
+      bindCtrl('btn-ctrl-next', () => this.cycleInteractiveSelection(1));
+      bindCtrl('btn-ctrl-ccw', () => {
+        const obj = this.getSelectedInteractive();
+        if (obj) this.interactWithObject(obj, -45);
+      });
+      bindCtrl('btn-ctrl-cw', () => {
+        const obj = this.getSelectedInteractive();
+        if (obj) this.interactWithObject(obj, 45);
+      });
+
       // Pause Overlay Buttons
       document.getElementById('btn-pause-resume').addEventListener('click', () => {
         this.audio.playClick();
@@ -543,6 +564,7 @@
 
       this.setState(GAME_STATES.PLAYING);
       this.ui.initHUDForLevel(this.level, this.player);
+      this.ui.updateSelectedChip(this.getSelectedInteractive());
       this.lightBeam.trace(this.level, 0.016);
     }
 
@@ -565,7 +587,18 @@
     selectInteractiveObject(obj) {
       const list = this.getInteractiveObjects();
       const idx = list.indexOf(obj);
-      if (idx !== -1) this.player.selectedObjectIndex = idx;
+      if (idx !== -1) {
+        this.player.selectedObjectIndex = idx;
+        this.ui.updateSelectedChip(obj);
+      }
+    }
+
+    cycleInteractiveSelection(step = 1) {
+      const list = this.getInteractiveObjects();
+      if (list.length === 0) return;
+      this.player.selectedObjectIndex = (this.player.selectedObjectIndex + step + list.length) % list.length;
+      this.ui.updateSelectedChip(this.getSelectedInteractive());
+      this.audio.playClick();
     }
 
     findInteractiveAt(x, y) {
@@ -612,6 +645,7 @@
         // Fallback linear wrap
         const step = dir.x + dir.y >= 0 ? 1 : -1;
         this.player.selectedObjectIndex = (this.player.selectedObjectIndex + step + list.length) % list.length;
+        this.ui.updateSelectedChip(this.getSelectedInteractive());
       }
       this.audio.playClick();
     }
@@ -659,12 +693,13 @@
         }
 
         this.player.moves += 1;
-        this.audio.playMirrorRotate();
+        this.audio.playMirrorRotate(obj.coupledTargets.length > 0);
         if (this.storage.getSettings().effects) {
           this.particles.spawnRing(obj.x, obj.y, 58, obj.isSplitter ? '#38f2ff' : '#ffd86b', 0.38);
           this.particles.spawnBurst(obj.x, obj.y, 10, '#62eeff', 30, 95, 0.4, 2.2);
         }
         this.lightBeam.trace(this.level, 0);
+        this.ui.updateSelectedChip(this.getSelectedInteractive());
       } else if (obj instanceof Switch) {
         this.activateSwitch(obj, true);
       }
@@ -737,6 +772,7 @@
       }
 
       this.lightBeam.trace(this.level, 0);
+      this.ui.updateSelectedChip(this.getSelectedInteractive());
     }
 
     showTransientStatus(msg, tone, duration = 2.0) {
