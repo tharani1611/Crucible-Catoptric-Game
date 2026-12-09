@@ -975,7 +975,24 @@
         }
       }
 
-      // Particles update
+      // Particles update (plus subtle mirror reflection sparks)
+      if (effects && this.lightBeam.reflectionPoints.length > 0 && Math.random() < 0.22) {
+        const pt = this.lightBeam.reflectionPoints[
+          Math.floor(Math.random() * this.lightBeam.reflectionPoints.length)
+        ];
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 24 + Math.random() * 48;
+        this.particles.spawn(
+          pt.x,
+          pt.y,
+          Math.cos(ang) * spd,
+          Math.sin(ang) * spd,
+          0.32 + Math.random() * 0.2,
+          1.6 + Math.random() * 1.1,
+          pt.isSplitter ? '#8ff6ff' : '#ffe98a',
+          true
+        );
+      }
       this.particles.update(dt, effects, false);
 
       // Check victory condition (all receivers at 100%)
@@ -1358,6 +1375,25 @@
           ctx.lineTo(partner.x, partner.y);
           ctx.lineWidth = bright ? 3 : 1.8;
           ctx.strokeStyle = bright ? 'rgba(198, 128, 255, 0.9)' : 'rgba(176, 112, 245, 0.32)';
+          ctx.stroke();
+
+          // Directional drive chevron from master mirror to coupled partner
+          const dx = partner.x - m.x;
+          const dy = partner.y - m.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const ux = dx / dist;
+          const uy = dy / dist;
+          const mx = (m.x + partner.x) * 0.5;
+          const my = (m.y + partner.y) * 0.5;
+          const nx = -uy;
+          const ny = ux;
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.moveTo(mx - ux * 6 + nx * 6, my - uy * 6 + ny * 6);
+          ctx.lineTo(mx + ux * 6, my + uy * 6);
+          ctx.lineTo(mx - ux * 6 - nx * 6, my - uy * 6 - ny * 6);
+          ctx.strokeStyle = bright ? '#e0aaff' : 'rgba(198, 128, 255, 0.55)';
+          ctx.lineWidth = bright ? 2.4 : 1.6;
           ctx.stroke();
         }
       }
