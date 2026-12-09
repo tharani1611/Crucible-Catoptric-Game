@@ -91,13 +91,14 @@
       // Compass tick marks (every 45°) on socket ring
       for (let a = 0; a < 360; a += 45) {
         const r = a * DEG_TO_RAD;
-        const rIn = this.size + 1;
+        const isAligned = a === this.rotation;
+        const rIn = isAligned ? this.size - 1 : this.size + 1;
         const rOut = this.size + 6;
         ctx.beginPath();
         ctx.moveTo(Math.cos(r) * rIn, Math.sin(r) * rIn);
         ctx.lineTo(Math.cos(r) * rOut, Math.sin(r) * rOut);
-        ctx.strokeStyle = 'rgba(149, 165, 189, 0.25)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = isAligned ? '#38e8ff' : 'rgba(149, 165, 189, 0.25)';
+        ctx.lineWidth = isAligned ? 2.4 : 1.4;
         ctx.stroke();
       }
 
@@ -260,10 +261,13 @@
         ctx.fillStyle = 'rgba(10, 15, 24, 0.9)';
         ctx.strokeStyle = 'rgba(56, 232, 255, 0.6)';
         ctx.lineWidth = 1;
+        const gearNote = this.coupledTargets.length > 0
+          ? ` [GEAR->${this.coupledTargets.join(',')}]`
+          : '';
         const badgeText = `${this.id} · ${this.rotation}°` +
           (this.isSplitter ? ' [SPLIT]' : '') +
-          (this.switchLocked ? ' [SWITCH]' : '') +
-          (this.coupledTargets.length > 0 ? ' [GEAR]' : '');
+          (this.switchLocked ? ` [${this.controlledBySwitch || 'SWITCH'}]` : '') +
+          gearNote;
         ctx.font = 'bold 11px Consolas, monospace';
         const tw = ctx.measureText(badgeText).width + 14;
         const bx = clamp(this.x - tw / 2, 8, LOGICAL_WIDTH - tw - 8);
