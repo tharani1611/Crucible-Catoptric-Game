@@ -739,8 +739,8 @@
       }
     }
 
-    activateSwitch(sw, manualClick = true) {
-      sw.isOn = !sw.isOn;
+    activateSwitch(sw, manualClick = true, forcedState = null) {
+      sw.isOn = forcedState !== null ? Boolean(forcedState) : !sw.isOn;
       if (sw.timedDuration > 0) {
         sw.timeRemaining = sw.isOn ? sw.timedDuration : 0;
       }
@@ -852,51 +852,15 @@
       requestAnimationFrame((ts) => this.loop(ts));
     }
 
-    updatePlaying(dt) {
-      const effects = this.storage.getSettings().effects;
-
-      // Update level win pending or dramatic Level 5 sequence
-      if (this.isCoreSequence) {
-        this.coreRestoreTimer -= dt;
-        this.screenShake = Math.max(0, (this.coreRestoreTimer / 3.2) * 5);
-        this.lightBeam.trace(this.level, dt);
-        for (const r of this.level.receivers) r.update(dt, this.audio, this.particles, effects);
-        this.particles.update(dt, effects, true);
-
-        if (this.coreRestoreTimer <= 0) {
-          this.isCoreSequence = false;
-          this.screenShake = 0;
-          this.finalizeWin();
-        }
-        return;
-      }
-
-      if (this.winPendingTimer > 0) {
-        this.winPendingTimer -= dt;
-        this.lightBeam.trace(this.level, dt);
-        for (const r of this.level.receivers) r.update(dt, this.audio, this.particles, effects);
-        this.particles.update(dt, effects, false);
-        if (this.winPendingTimer <= 0) {
-          this.finalizeWin();
-        }
-        return;
-      }
-
-      this.player.elapsedTime += dt;
-      if (this.screenShake > 0) this.screenShake = Math.max(0, this.screenShake - dt * 16);
-      if (this.player.slagGraceCooldown > 0) {
-        this.player.slagGraceCooldown = Math.max(0, this.player.slagGraceCooldown - dt);
-      }
-
-      // Animate mirrors, switches, gates, obstacles, hazards
+    animateWorldObjects(dt, effects, allowTimedSwitchExpiry = true) {
       for (const m of this.level.mirrors) m.update(dt);
 
-      for (const sw of this.level.switches) {
-        sw.update(dt, (expiredSw) => {
-          // Revert timed switch automatically
-          expiredSw.isOn = true; // activateSwitch flips it to false
-          this.activateSwitch(expiredSw, false);
-        });
+      if (allowTimedSwitchExpiry) {
+        for (const sw of this.level.switches) {
+          sw.update(dt, (expiredSw) => {
+            this.activateSwitch(expiredSw, false, false);
+          });
+        }
       }
 
       for (const g of this.level.gates) {
@@ -913,6 +877,50 @@
       for (const slag of this.level.slags) {
         slag.update(dt, this.particles, effects);
       }
+    }
+
+    updatePlaying(dt) {
+      const settings = this.storage.getSettings();
+      const effects = settings.effects;
+      const allowShake = effects && !settings.reducedMotion;
+
+      // Update level win pending or dramatic Level 5 sequence
+      if (this.isCoreSequence) {
+        this.coreRestoreTimer -= dt;
+        this.screenShake = allowShake ? Math.max(0, (this.coreRestoreTimer / 3.2) * 5) : 0;
+        this.animateWorldObjects(dt, effects, false);
+        this.lightBeam.trace(this.level, dt);
+        for (const r of this.level.receivers) r.update(dt, this.audio, this.particles, effects);
+        this.particles.update(dt, effects, true);
+
+        if (this.coreRestoreTimer <= 0) {
+          this.isCoreSequence = false;
+          this.screenShake = 0;
+          this.finalizeWin();
+        }
+        return;
+      }
+
+      if (this.winPendingTimer > 0) {
+        this.winPendingTimer -= dt;
+        this.animateWorldObjects(dt, effects, false);
+        this.lightBeam.trace(this.level, dt);
+        for (const r of this.level.receivers) r.update(dt, this.audio, this.particles, effects);
+        this.particles.update(dt, effects, false);
+        if (this.winPendingTimer <= 0) {
+          this.finalizeWin();
+        }
+        return;
+      }
+
+      this.player.elapsedTime += dt;
+      if (this.screenShake > 0) this.screenShake = Math.max(0, this.screenShake - dt * 16);
+      if (this.player.slagGraceCooldown > 0) {
+        this.player.slagGraceCooldown = Math.max(0, this.player.slagGraceCooldown - dt);
+      }
+
+      // Animate mirrors, switches, gates, obstacles, hazards
+      this.animateWorldObjects(dt, effects, true);
 
       // Recalculate light beams
       this.lightBeam.trace(this.level, dt);
