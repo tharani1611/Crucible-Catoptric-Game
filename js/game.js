@@ -42,6 +42,7 @@
       this.currentLevelIndex = 0;
       this.level = null;
       this.hoveredObj = null;
+      this.hoverPoint = null;
       this.winPendingTimer = 0;
       this.coreRestoreTimer = 0;
       this.isCoreSequence = false;
@@ -368,12 +369,14 @@
       this.canvas.addEventListener('mousemove', (evt) => {
         if (this.state !== GAME_STATES.PLAYING || !this.level) return;
         const pt = toLogical(evt);
+        this.hoverPoint = pt;
         this.hoveredObj = this.findInteractiveAt(pt.x, pt.y);
         this.canvas.style.cursor = this.hoveredObj ? 'pointer' : 'crosshair';
       });
 
       this.canvas.addEventListener('mouseleave', () => {
         this.hoveredObj = null;
+        this.hoverPoint = null;
         this.canvas.style.cursor = 'crosshair';
       });
 
@@ -1129,6 +1132,11 @@
       // 12. Particles
       this.particles.render(ctx, effects);
 
+      // 12b. Non-interactive entity hover inspection tooltip
+      if (this.hoverPoint && !this.hoveredObj && !this.isCoreSequence) {
+        this.renderHoverInspection(ctx, this.hoverPoint.x, this.hoverPoint.y);
+      }
+
       // 13. Level 1 gentle diegetic floor tutorial cue
       if (this.level.id === 1 && !this.winPendingTimer) {
         ctx.save();
@@ -1169,6 +1177,76 @@
         ctx.restore();
       }
 
+      ctx.restore();
+    }
+
+    renderHoverInspection(ctx, px, py) {
+      let label = null;
+      let accent = '#38e8ff';
+      let anchorX = px;
+      let anchorY = py - 24;
+
+      for (const rec of this.level.receivers) {
+        if (rec.containsPoint(px, py)) {
+          const pct = Math.round(rec.charge * 100);
+          label = `${rec.id} \u00b7 ${pct >= 99 ? 'LOCKED 100%' : (rec.active ? `CHARGING ${pct}%` : 'AWAITING BEAM')}`;
+          accent = pct >= 99 ? '#2cf5a3' : '#ffe980';
+          anchorX = rec.x;
+          anchorY = rec.y - rec.radius - 22;
+          break;
+        }
+      }
+
+      if (!label) {
+        for (const g of this.level.gates) {
+          if (Math.abs(px - g.x) <= g.w / 2 + 8 && Math.abs(py - g.y) <= g.h / 2 + 8) {
+            label = `${g.id} \u00b7 ${g.open ? 'BLAST GATE OPEN' : 'BLAST GATE SHUT'}`;
+            accent = g.open ? '#2cf5a3' : '#ffaa33';
+            anchorX = g.x;
+            anchorY = g.y - g.h / 2 - 28;
+            break;
+          }
+        }
+      }
+
+      if (!label) {
+        for (const slag of this.level.slags) {
+          if (slag.containsPoint(px, py)) {
+            if (!slag.active) {
+              label = `${slag.id} \u00b7 ${slag.mode === 'timed' ? `SAFE (${slag.phaseTimeRemaining.toFixed(1)}s)` : 'VENTED SAFE'}`;
+              accent = '#7bc8ff';
+            } else {
+              const modeTag = slag.mode === 'moving' ? 'MOVING' : (slag.mode === 'timed' ? `TIMED ${slag.phaseTimeRemaining.toFixed(1)}s` : 'STATIC');
+              label = `${slag.id} \u00b7 ${modeTag} SLAG (DO NOT HIT)`;
+              accent = '#ff5a3c';
+            }
+            anchorX = slag.x;
+            anchorY = slag.y - slag.h / 2 - 22;
+            break;
+          }
+        }
+      }
+
+      if (!label) return;
+
+      ctx.save();
+      ctx.font = 'bold 11px Consolas, monospace';
+      const tw = ctx.measureText(label).width + 16;
+      const bx = clamp(anchorX - tw / 2, 10, LOGICAL_WIDTH - tw - 10);
+      const by = clamp(anchorY, 12, LOGICAL_HEIGHT - 30);
+
+      ctx.fillStyle = 'rgba(10, 15, 24, 0.92)';
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      drawRoundedRect(ctx, bx, by, tw, 22, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef6ff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx + tw / 2, by + 11);
       ctx.restore();
     }
 
