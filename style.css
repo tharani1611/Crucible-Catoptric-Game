@@ -1381,6 +1381,29 @@ kbd {
   margin-bottom: 10px;
 }
 
+.record-badge {
+  display: inline-block;
+  margin: 0 auto 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(41, 240, 159, 0.18), rgba(56, 232, 255, 0.18));
+  border: 1px solid rgba(41, 240, 159, 0.55);
+  color: var(--emerald);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  box-shadow: 0 0 16px rgba(41, 240, 159, 0.25);
+}
+
+.modal-par-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin: -10px 0 16px;
+}
+
 .modal-desc {
   font-size: 0.94rem;
   color: var(--text-secondary);
@@ -1465,7 +1488,8 @@ kbd {
   grid-template-columns: repeat(2, 1fr);
 }
 
-.modal-actions-grid .btn-primary {
+.modal-actions-grid .btn-primary,
+.modal-actions-grid .modal-span-2 {
   grid-column: span 2;
 }
 
