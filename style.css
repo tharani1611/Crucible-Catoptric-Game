@@ -974,7 +974,7 @@ a:focus-visible {
 }
 
 .hud-left {
-  min-width: 220px;
+  min-width: 185px;
 }
 
 .hud-level-badge {
@@ -1006,7 +1006,8 @@ a:focus-visible {
 
 .hud-center {
   flex: 1;
-  max-width: 380px;
+  min-width: 225px;
+  max-width: 360px;
   flex-direction: column;
   align-items: stretch;
   gap: 5px;
@@ -1016,9 +1017,11 @@ a:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 14px;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 .energy-title {
@@ -1053,7 +1056,7 @@ a:focus-visible {
 }
 
 .hud-right {
-  gap: 14px;
+  gap: 10px;
 }
 
 .hud-stat {
@@ -1112,8 +1115,8 @@ a:focus-visible {
 .hud-icon-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 5px;
+  padding: 7px 10px;
   border-radius: 6px;
   border: 1px solid rgba(56, 232, 255, 0.3);
   background: rgba(16, 24, 38, 0.9);
