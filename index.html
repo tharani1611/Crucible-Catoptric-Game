@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUCIBLE CATOPTRIC — Light &amp; Heat Foundry Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Foundry Backdrop for Menu Screens -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <!-- ==================== MAIN MENU ==================== -->
+    <section id="screen-menu" class="screen screen-active" aria-label="Main Menu">
+      <div class="menu-stage">
+        <div class="menu-aurora" aria-hidden="true"></div>
+        <div class="menu-panel">
+          <!-- Twinkling Glitter Accents -->
+          <div class="menu-glitters" aria-hidden="true">
+            <span class="glitter g1">&#10022;</span>
+            <span class="glitter g2">&#10022;</span>
+            <span class="glitter g3">&#10023;</span>
+            <span class="glitter g4">&#10022;</span>
+            <span class="glitter g5">&#10023;</span>
+            <span class="glitter g6">&#10022;</span>
+          </div>
+
+          <!-- Luminous Crucible Prism Crest -->
+          <div class="hero-crest" aria-hidden="true">
+            <div class="crest-ring crest-outer"></div>
+            <div class="crest-ring crest-mid"></div>
+            <div class="crest-prism"></div>
+            <div class="crest-core"></div>
+          </div>
+
+          <div class="foundry-badge">
+            <span class="badge-dot"></span>
+            SECTOR 07 // SOLAR SMELTING ARRAY
+          </div>
+
+          <h1 class="game-title" data-text="CRUCIBLE CATOPTRIC">CRUCIBLE CATOPTRIC</h1>
+          <p class="game-subtitle">Master the Light. Control the Heat.</p>
+
+          <nav class="menu-actions" aria-label="Primary Navigation">
+            <button id="btn-play" class="btn btn-primary menu-btn" data-action="play">
+              <span class="btn-glyph glyph-play">&#9654;</span>
+              <span class="btn-label">PLAY</span>
+              <span class="btn-tag" id="play-level-tag">LVL 1</span>
+            </button>
+            <button id="btn-level-select" class="btn btn-secondary menu-btn btn-accent-cyan" data-action="level-select">
+              <span class="btn-glyph glyph-levels">&#9638;</span>
+              <span class="btn-label">LEVEL SELECT</span>
+            </button>
+            <button id="btn-how-to-play" class="btn btn-secondary menu-btn btn-accent-emerald" data-action="how-to-play">
+              <span class="btn-glyph glyph-manual">&#9728;</span>
+              <span class="btn-label">HOW TO PLAY</span>
+            </button>
+            <button id="btn-settings" class="btn btn-secondary menu-btn btn-accent-violet" data-action="settings">
+              <span class="btn-glyph glyph-settings">&#9881;</span>
+              <span class="btn-label">SETTINGS</span>
+            </button>
+          </nav>
+
+          <div class="menu-telemetry">
+            <div class="telemetry-item">
+              <span class="telemetry-label">ARRAY PROGRESS</span>
+              <span class="telemetry-value" id="menu-progress-text">1 / 5 UNLOCKED</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">SOLAR RATING</span>
+              <span class="telemetry-value" id="menu-stars-text">0 / 15 &#9733;</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">NAVIGATE</span>
+              <span class="telemetry-value">ARROWS + ENTER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECT ==================== -->
+    <section id="screen-level-select" class="screen" aria-label="Level Select" hidden>
+      <div class="subscreen-container">
+        <header class="subscreen-header">
+          <div>
+            <div class="section-eyebrow">FOUNDRY SECTORS</div>
+            <h2 class="subscreen-title">LEVEL SELECT</h2>
+          </div>
+          <button class="btn btn-ghost back-btn" data-back="menu">
+            &#8592; MAIN MENU
+          </button>
+        </header>
+
+        <div id="level-grid" class="level-grid" role="list">
+          <!-- Dynamically populated by UIManager -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY ==================== -->
+    <section id="screen-how-to-play" class="screen" aria-label="How To Play" hidden>
+      <div class="subscreen-container tutorial-container">
+        <header class="subscreen-header">
+          <div>
+            <div class="section-eyebrow">OPERATOR MANUAL</div>
+            <h2 class="subscreen-title">HOW TO PLAY</h2>
+          </div>
+          <button class="btn btn-ghost back-btn" data-back="menu">
+            &#8592; MAIN MENU
+          </button>
+        </header>
+
+        <div class="tutorial-grid">
+          <article class="tutorial-card">
+            <div class="tut-visual">
+              <canvas class="tut-canvas" data-demo="mirror" width="220" height="120"></canvas>
+            </div>
+            <div class="tut-body">
+              <span class="tut-step">01 // PARABOLIC OPTICS</span>
+              <h3>Rotate Mirrors</h3>
+              <p>Click any standard mirror (or press <strong>SPACE</strong>) to rotate it in <strong>45&deg;</strong> steps. Right-click or press <strong>Q</strong> to rotate backward. Watch the shiny front face versus the armored back.</p>
+            </div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tut-visual">
+              <canvas class="tut-canvas" data-demo="beam" width="220" height="120"></canvas>
+            </div>
+            <div class="tut-body">
+              <span class="tut-step">02 // CATOPTRIC CHAINS</span>
+              <h3>Redirect &amp; Split Beams</h3>
+              <p>Sunbeams reflect cleanly across multiple mirrors. <strong>Crystal Splitter</strong> mirrors both reflect a beam and transmit light straight through to power multiple paths. Coupled gears turn linked mirrors together.</p>
+            </div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tut-visual">
+              <canvas class="tut-canvas" data-demo="receiver" width="220" height="120"></canvas>
+            </div>
+            <div class="tut-body">
+              <span class="tut-step">03 // SOLAR HARVEST</span>
+              <h3>Activate Solar Receivers</h3>
+              <p>Guide beams onto every <strong>Solar Receiver</strong> orb simultaneously until total array energy hits <strong>100%</strong>. Keep all required beams locked in to charge the furnace.</p>
+            </div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tut-visual">
+              <canvas class="tut-canvas" data-demo="switch" width="220" height="120"></canvas>
+            </div>
+            <div class="tut-body">
+              <span class="tut-step">04 // FOUNDRY ACTUATORS</span>
+              <h3>Use Mechanical Switches</h3>
+              <p>Switches turn <strong>Green/Cyan</strong> when energized. They rotate actuator-locked mirrors, open blast gates, deploy floor mirrors, or vent slag. <strong>Timed switches</strong> revert automatically when their ring expires.</p>
+            </div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tut-visual">
+              <canvas class="tut-canvas" data-demo="slag" width="220" height="120"></canvas>
+            </div>
+            <div class="tut-body">
+              <span class="tut-step">05 // THERMAL HAZARDS</span>
+              <h3>Avoid Cooling Slag</h3>
+              <p>Never let an active sunbeam linger on glowing <strong>Cooling Slag Crusts</strong>! Active slag blocks light and causes a thermal surge that costs a life. Watch moving rails and cyclic vents carefully.</p>
+            </div>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tut-visual">
+              <canvas class="tut-canvas" data-demo="controls" width="220" height="120"></canvas>
+            </div>
+            <div class="tut-body">
+              <span class="tut-step">06 // EFFICIENCY &amp; KEYS</span>
+              <h3>Complete Efficiently</h3>
+              <p>Earn up to <strong>3 Stars</strong> via speed, minimal moves, and intact lives.<br>
+              <strong>Mouse:</strong> Click Mirror / Switch &bull; <strong>WASD/Arrows:</strong> Select &bull; <strong>SPACE:</strong> Activate &bull; <strong>R:</strong> Restart &bull; <strong>ESC:</strong> Pause</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <section id="screen-settings" class="screen" aria-label="Settings" hidden>
+      <div class="subscreen-container settings-container">
+        <header class="subscreen-header">
+          <div>
+            <div class="section-eyebrow">SYSTEM CONFIGURATION</div>
+            <h2 class="subscreen-title">SETTINGS</h2>
+          </div>
+          <button class="btn btn-ghost back-btn" data-back="menu">
+            &#8592; MAIN MENU
+          </button>
+        </header>
+
+        <div class="settings-panel">
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Sound Effects</h3>
+              <p>Mechanical servos, switch relays, optical chimes, and slag alarms.</p>
+            </div>
+            <button id="toggle-sound" class="toggle-btn is-on" role="switch" aria-checked="true">
+              <span class="toggle-knob"></span>
+              <span class="toggle-label">ON</span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Ambient Foundry Music</h3>
+              <p>Procedural atmospheric synthesizer drone generated via Web Audio API.</p>
+            </div>
+            <button id="toggle-music" class="toggle-btn is-on" role="switch" aria-checked="true">
+              <span class="toggle-knob"></span>
+              <span class="toggle-label">ON</span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Visual Effects</h3>
+              <p>Heat haze shimmer, dense slag embers, beam glow, and screen shake.</p>
+            </div>
+            <button id="toggle-effects" class="toggle-btn is-on" role="switch" aria-checked="true">
+              <span class="toggle-knob"></span>
+              <span class="toggle-label">ON</span>
+            </button>
+          </div>
+
+          <div class="setting-row setting-danger">
+            <div class="setting-info">
+              <h3>Reset Campaign Progress</h3>
+              <p>Clear unlocked levels, best scores, and best times stored in your browser.</p>
+            </div>
+            <div class="reset-controls">
+              <button id="btn-reset-progress" class="btn btn-danger">RESET PROGRESS</button>
+              <div id="reset-confirm-group" class="reset-confirm-group" hidden>
+                <button id="btn-reset-confirm" class="btn btn-danger">CONFIRM WIPE</button>
+                <button id="btn-reset-cancel" class="btn btn-ghost">CANCEL</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings-feedback" class="settings-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen screen-game" aria-label="Gameplay" hidden>
+      <!-- Top Control Panel HUD (Zero Canvas Overlap) -->
+      <header class="hud-top">
+        <div class="hud-section hud-left">
+          <div class="hud-level-badge" id="hud-level-num">LEVEL 1</div>
+          <div class="hud-level-meta">
+            <div class="hud-level-name" id="hud-level-name">FIRST IGNITION</div>
+            <div class="hud-level-diff" id="hud-level-diff">DIFFICULTY: EASY</div>
+          </div>
+        </div>
+
+        <div class="hud-section hud-center">
+          <div class="energy-header">
+            <span class="energy-title">ENERGY: <strong id="hud-energy-pct">0%</strong></span>
+            <span class="receiver-count" id="hud-receivers-count">RECEIVERS: 0 / 1</span>
+          </div>
+          <div class="energy-bar-track" aria-label="Solar Energy Meter">
+            <div class="energy-bar-fill" id="hud-energy-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="hud-section hud-right">
+          <div class="hud-stat">
+            <span class="hud-stat-label">TIME</span>
+            <span class="hud-stat-val" id="hud-time">00:00</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">MOVES</span>
+            <span class="hud-stat-val" id="hud-moves">0</span>
+          </div>
+          <div class="hud-stat hud-lives-box">
+            <span class="hud-stat-label">LIVES</span>
+            <div class="lives-pips" id="hud-lives" aria-label="Remaining Lives"></div>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-hud-restart" class="hud-icon-btn" title="Restart Level (R)" aria-label="Restart Level">
+              &#8635; <span>RESTART</span>
+            </button>
+            <button id="btn-hud-pause" class="hud-icon-btn" title="Pause Game (ESC)" aria-label="Pause Game">
+              &#10074;&#10074; <span>PAUSE</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dedicated Non-Overlapping Alert & Feedback Strip -->
+      <div id="hud-status-strip" class="hud-status-strip" role="status" aria-live="polite">
+        <span class="status-indicator"></span>
+        <span id="hud-status-text">Align parabolic mirrors to guide the sunbeam into all solar receivers.</span>
+      </div>
+
+      <!-- Responsive 16:9 Canvas Stage -->
+      <main id="canvas-stage" class="canvas-stage">
+        <div id="canvas-frame" class="canvas-frame">
+          <canvas id="game-canvas"></canvas>
+        </div>
+      </main>
+
+      <!-- Bottom Controls Bar (Zero Canvas Overlap) -->
+      <footer class="hud-bottom">
+        <div class="controls-strip">
+          <span class="ctrl-item"><kbd>CLICK</kbd> / <kbd>SPACE</kbd> Rotate +45&deg; / Toggle Switch</span>
+          <span class="ctrl-item"><kbd>R-CLICK</kbd> / <kbd>Q</kbd> Rotate &minus;45&deg;</span>
+          <span class="ctrl-item"><kbd>WASD</kbd> / <kbd>ARROWS</kbd> Select Object</span>
+          <span class="ctrl-item"><kbd>R</kbd> Restart</span>
+          <span class="ctrl-item"><kbd>ESC</kbd> Pause</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== OVERLAYS ==================== -->
+    <!-- Pause Menu -->
+    <div id="overlay-pause" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="modal-card">
+        <div class="modal-eyebrow">ARRAY STANDBY</div>
+        <h2 id="pause-title" class="modal-title">PAUSED</h2>
+        <p class="modal-desc" id="pause-level-label">LEVEL 1 — FIRST IGNITION</p>
+        <div class="modal-actions">
+          <button id="btn-pause-resume" class="btn btn-primary modal-btn">RESUME</button>
+          <button id="btn-pause-restart" class="btn btn-secondary modal-btn">RESTART</button>
+          <button id="btn-pause-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button id="btn-pause-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Complete -->
+    <div id="overlay-complete" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="complete-title" hidden>
+      <div class="modal-card modal-complete">
+        <div class="modal-eyebrow">SOLAR RESONANCE ACHIEVED</div>
+        <h2 id="complete-title" class="modal-title">LEVEL COMPLETE!</h2>
+        <div id="complete-stars" class="stars-display" aria-label="Performance Stars">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">ENERGY</span>
+            <span class="stat-val accent-gold" id="complete-energy">100%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <span class="stat-val accent-cyan" id="complete-time">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <span class="stat-val accent-gold" id="complete-score">0000</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MOVES</span>
+            <span class="stat-val" id="complete-moves">0</span>
+          </div>
+        </div>
+        <div class="modal-actions modal-actions-grid">
+          <button id="btn-complete-next" class="btn btn-primary modal-btn">NEXT LEVEL</button>
+          <button id="btn-complete-replay" class="btn btn-secondary modal-btn">REPLAY</button>
+          <button id="btn-complete-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button id="btn-complete-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Failure / Lose State -->
+    <div id="overlay-gameover" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+      <div class="modal-card modal-failure">
+        <div class="modal-eyebrow danger-text">THERMAL CONTAINMENT BREACH</div>
+        <h2 id="gameover-title" class="modal-title danger-text">SYSTEM FAILURE</h2>
+        <p class="modal-desc failure-quote">"The heat balance has collapsed."</p>
+        <div class="modal-actions">
+          <button id="btn-fail-retry" class="btn btn-primary modal-btn">RETRY</button>
+          <button id="btn-fail-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button id="btn-fail-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Victory (After Level 5 Sequence) -->
+    <div id="overlay-victory" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+      <div class="modal-card modal-victory">
+        <div class="modal-eyebrow gold-text">ALL FOUNDRY SECTORS ONLINE</div>
+        <h2 id="victory-title" class="modal-title gold-text">CRUCIBLE CORE RESTORED</h2>
+        <p class="modal-desc">The central smelting reactor blazes at full catoptric equilibrium. You have mastered both light and molten heat.</p>
+        <div id="victory-stars" class="stars-display">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">ENERGY</span>
+            <span class="stat-val accent-gold">100%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <span class="stat-val accent-cyan" id="victory-time">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">CORE SCORE</span>
+            <span class="stat-val accent-gold" id="victory-score">0000</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TOTAL STARS</span>
+            <span class="stat-val accent-gold" id="victory-total-stars">0 / 15</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-victory-replay" class="btn btn-primary modal-btn">REPLAY CORE</button>
+          <button id="btn-victory-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button id="btn-victory-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
