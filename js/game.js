@@ -550,8 +550,8 @@
       // Gameplay 16:9 canvas stage
       const stageRect = this.canvasStage.getBoundingClientRect();
       if (stageRect.width >= 10 && stageRect.height >= 10) {
-        const availW = Math.max(320, stageRect.width - 24);
-        const availH = Math.max(180, stageRect.height - 20);
+        const availW = Math.max(220, stageRect.width - 16);
+        const availH = Math.max(124, stageRect.height - 14);
         const targetAspect = LOGICAL_WIDTH / LOGICAL_HEIGHT;
 
         let frameW = availW;
@@ -1612,8 +1612,9 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       const ctx = this.bgCtx;
-      const effects = this.storage.getSettings().effects;
-      const t = this.ambientTime;
+      const settings = this.storage.getSettings();
+      const effects = settings.effects && !settings.reducedMotion;
+      const t = settings.reducedMotion ? 0 : this.ambientTime;
 
       ctx.clearRect(0, 0, w, h);
 
