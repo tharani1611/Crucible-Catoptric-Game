@@ -65,27 +65,44 @@ Crucible Catoptric/
 
 ---
 
-## Controls
+## Features
 
-### Mouse
-- **Left Click Mirror**: Rotate mirror `+45°`
-- **Right Click Mirror**: Rotate mirror `-45°`
-- **Left Click Switch**: Toggle mechanical or timed switch
-
-### Keyboard
-- **Arrow Keys / WASD**: Navigate selectable mirrors/switches (or menu buttons)
-- **SPACE**: Rotate selected mirror `+45°` or toggle selected switch
-- **Q** (or **Shift + SPACE**): Rotate selected mirror `-45°`
-- **R**: Restart current level
-- **ESC**: Pause / Resume / Back to Main Menu
-- **ENTER**: Confirm focused menu selection
+- **5 Hand-Crafted Puzzle Sectors** escalating from basic reflection to gear-coupled multi-branch reactor networks.
+- **Analytic Multi-Bounce & Splitter Ray-Tracer** with directional energy chevrons, traveling photon motes, and loop-protection deduplication.
+- **Zero-Asset Procedural Audio** via the Web Audio API (rotations, switch relays, optical chimes, slag alarms, and ambient synth drone).
+- **Interactive HUD & Accessibility**: Par move/time targets, selected-object telemetry chip, on-demand hint button (`H`), quick mute (`M`), touch/pointer footer controls, Optical Alignment Guides toggle, and Reduced Motion mode (`prefers-reduced-motion` aware).
+- **Hover Inspection Tooltips** for receivers, blast gates, and slag hazard timers.
+- **Automated Browser Test Suite** (`tests/test.html`) verifying ray geometry, entities, solver paths for all 5 levels, and `localStorage` sanitization.
+- **Local Progress Persistence** storing unlocked sectors, best scores, best clear times, star ratings, and preferences in `localStorage`.
 
 ---
 
-## Levels
+## Controls
 
-1. **LEVEL 1 — FIRST IGNITION** (*Easy*): Tutorial introducing mirror rotation, reflection direction, and receiver activation.
-2. **LEVEL 2 — ROTATING FORGE** (*Easy*): Introduces mechanical switches controlling actuator-locked mirrors and cooling slag hazards.
-3. **LEVEL 3 — SLAG CIRCUIT** (*Medium*): Adds crystal beam-splitter mirrors, twin receivers, blast gates, and moving slag hazards.
-4. **LEVEL 4 — FURNACE NETWORK** (*Medium-Hard*): Adds gear-coupled mirrors that turn partner mirrors, switch-vented hazards, timed slag cycles, and multiple valid reflection paths.
-5. **LEVEL 5 — CRUCIBLE CORE** (*Hard*): Large central reactor puzzle combining 7 mirrors, 4 switches (including a timed surge switch), deployable mirrors, moving obstacles, moving/timed/static slag, and a dramatic **"CRUCIBLE CORE RESTORED"** completion sequence.
+### Mouse & Touch
+- **Left Click Mirror**: Rotate mirror `+45°`
+- **Right Click Mirror**: Rotate mirror `-45°`
+- **Left Click Switch**: Toggle mechanical or timed switch
+- **Footer Quick-Action Buttons**: `◀ PREV`, `↺ −45°`, `↻ +45° / ACTIVATE`, `NEXT ▶` for single-click or touch play
+
+### Keyboard
+- **Arrow Keys / WASD**: Navigate selectable mirrors/switches spatially (or menu buttons)
+- **TAB / Shift + TAB**: Cycle through interactive objects sequentially
+- **SPACE / E / ENTER**: Rotate selected mirror `+45°` or toggle selected switch
+- **Q** (or **Shift + SPACE**): Rotate selected mirror `-45°`
+- **H**: Display sector hint in the status strip
+- **M**: Quick-mute / unmute foundry audio
+- **R**: Restart current level
+- **ESC / P**: Pause / Resume / Back to Main Menu
+
+---
+
+## Levels & Scoring
+
+Each sector awards **1 to 3 Stars** based on remaining lives, move efficiency vs. `PAR` moves, and completion time vs. `PAR` time:
+
+1. **LEVEL 1 — FIRST IGNITION** (*Easy*, Par: 2 moves / `00:15`): Tutorial introducing mirror rotation, reflection direction, and receiver activation.
+2. **LEVEL 2 — ROTATING FORGE** (*Easy*, Par: 3 moves / `00:25`): Introduces mechanical switches controlling actuator-locked mirrors and cooling slag hazards.
+3. **LEVEL 3 — SLAG CIRCUIT** (*Medium*, Par: 7 moves / `00:45`): Adds crystal beam-splitter mirrors, twin receivers, blast gates, and moving slag hazards.
+4. **LEVEL 4 — FURNACE NETWORK** (*Medium-Hard*, Par: 8 moves / `01:05`): Adds gear-coupled mirrors that turn partner mirrors, switch-vented hazards, timed slag cycles, and multiple valid reflection paths.
+5. **LEVEL 5 — CRUCIBLE CORE** (*Hard*, Par: 14 moves / `01:40`): Central reactor puzzle combining 7 mirrors, 4 switches (including a timed surge switch), deployable mirrors, moving obstacles, moving/timed/static slag, and the **"CRUCIBLE CORE RESTORED"** finale.
