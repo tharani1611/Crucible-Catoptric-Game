@@ -66,6 +66,35 @@ body {
   display: none !important;
 }
 
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 14px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: #0d1524;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--focus-ring);
+  transition: top 0.16s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
 /* ==================== BACKGROUND FOUNDRY CANVAS ==================== */
 #bg-canvas {
   position: fixed;
