@@ -67,19 +67,21 @@
     assert(state.receivers[0].active, 'open gate passes beam');
   });
 
-  test('beam: cyclical mirror-loop deduplication avoids segment starvation', () => {
+  test('beam: splitter network deduplicates convergent rays without starving receivers', () => {
     const beam = new LightBeam();
     const state = makeState({
       mirrors: [
         new Mirror({ id: 'M1', x: 300, y: 300, rotation: 225, kind: 'splitter', isSplitter: true }),
-        new Mirror({ id: 'M2', x: 500, y: 300, rotation: 180, kind: 'standard' }),
-        new Mirror({ id: 'M3', x: 180, y: 300, rotation: 0, kind: 'standard' })
+        new Mirror({ id: 'M2', x: 300, y: 180, rotation: 45, kind: 'standard' }),
+        new Mirror({ id: 'M3', x: 500, y: 300, rotation: 225, kind: 'splitter', isSplitter: true })
       ],
-      receivers: [new Receiver({ id: 'R1', x: 300, y: 120 })],
-      slags: [new SlagHazard({ id: 'S1', x: 900, y: 600, active: true })]
+      receivers: [
+        new Receiver({ id: 'R1', x: 500, y: 180 }),
+        new Receiver({ id: 'R2', x: 700, y: 300 })
+      ]
     });
     beam.trace(state, 0.016);
-    assert(beam.segments.length < 20, `loop deduplicated cleanly (${beam.segments.length} segments)`);
-    assert(state.receivers[0].active, 'split branch still activates receiver');
+    assert(beam.segments.length < 16, `convergent split branches stay bounded (${beam.segments.length} segments)`);
+    assert(state.receivers[0].active && state.receivers[1].active, 'both receivers activate cleanly');
   });
 })();
