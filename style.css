@@ -1132,13 +1132,29 @@ a:focus-visible {
   box-shadow: 0 0 14px rgba(56, 232, 255, 0.26);
 }
 
+.hud-icon-btn.is-muted {
+  border-color: rgba(255, 118, 86, 0.45);
+  color: #ff9c87;
+  background: rgba(48, 18, 22, 0.85);
+}
+
+.hud-par-box .hud-stat-val {
+  color: var(--cyan);
+  font-size: 0.84rem;
+}
+
+.hud-par-box.is-over-par .hud-stat-val {
+  color: var(--molten-amber);
+}
+
 /* Status & Warning Strip (Dedicated Non-Overlapping Alert Area) */
 .hud-status-strip {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 30px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 32px;
   padding: 5px 16px;
   background: rgba(10, 14, 22, 0.96);
   border-bottom: 1px solid rgba(128, 152, 184, 0.16);
@@ -1147,6 +1163,18 @@ a:focus-visible {
   letter-spacing: 0.08em;
   color: var(--text-secondary);
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.selected-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid rgba(56, 232, 255, 0.42);
+  color: var(--cyan);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 .status-indicator {
