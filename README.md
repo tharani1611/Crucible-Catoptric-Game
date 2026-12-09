@@ -2,7 +2,30 @@
 
 > **"Master the Light. Control the Heat."**
 
-**Crucible Catoptric** is a 2D sci-fi industrial light-reflection puzzle game built exclusively with **HTML5**, **CSS3**, **Vanilla JavaScript**, and the **HTML5 Canvas API**. Set inside an abandoned futuristic smelting hall, you align parabolic mirrors, split sunbeams, operate mechanical and timed switches, and route around cooling molten-slag hazards to bring all solar receivers—and ultimately the central Crucible Core—back to full equilibrium.
+## Overview
+
+**Crucible Catoptric** is a 2D sci-fi industrial light-reflection and thermal-balance puzzle game built exclusively as a **frontend-only browser application** using **HTML5**, **CSS3**, **Vanilla JavaScript**, and the **HTML5 Canvas API**. Set inside an abandoned futuristic solar smelting hall (*Sector 07 // Solar Smelting Array*), you manipulate optical mirrors, crystal beam splitters, mechanical switches, and blast gates while avoiding molten cooling slag hazards to restore equilibrium to the central Crucible Core.
+
+No backend server, database, or external runtime framework is required—the entire simulation, Web Audio synthesizer, particle engine, and `localStorage` persistence run directly in the browser.
+
+---
+
+## Game Objectives
+
+- Route active sunbeams from solar emitters onto every **Solar Receiver** orb simultaneously until array energy reaches **100%**.
+- Avoid letting an active sunbeam linger on glowing **Cooling Slag Crusts** (thermal contact over `0.55s` triggers a thermal surge costing 1 life; losing all lives causes System Failure).
+- Complete all **5 foundry sectors** with minimal moves, fast clear times, and intact lives to earn up to **3 Stars** per level (**15 Stars** total) and restore the **Crucible Core**.
+
+---
+
+## Gameplay & Catoptric Mechanics
+
+- **Parabolic Mirrors (`45°` Steps)**: Mirrors have a reflective front dish and an armored back housing. Beams hitting the front surface reflect according to the law of reflection (`r = d - 2(d · n)n`); beams hitting the armored back are absorbed cleanly.
+- **Crystal Beam Splitters**: Half-silvered prismatic mirrors that both reflect a beam by `90°` (or `45°` geometry) and transmit a second beam straight through to power parallel branches.
+- **Actuator-Locked & Deployable Mirrors**: Some mirror mounts cannot be rotated directly and are driven by linked foundry switches or deployed from floor sockets when switched online.
+- **Gear-Coupled Mirrors**: Rotating a master gear-coupled mirror automatically rotates its linked partner mirror(s) in the same or coupled step direction.
+- **Mechanical & Timed Switches**: Toggle switches control locked mirrors, deployable mirrors, blast gates, and switch-vented slag grates. **Timed switches** display a countdown ring and automatically revert when expired.
+- **Cooling Slag Hazards**: Includes **Static**, **Switch-Vented**, **Timed-Cycle** (with pre-heating warning), and **Rail-Moving** molten slag crusts, alongside non-lethal moving industrial pistons that block beams.
 
 ---
 
