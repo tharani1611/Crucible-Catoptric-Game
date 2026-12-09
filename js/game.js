@@ -153,6 +153,27 @@
         this.audio.playClick();
       });
 
+      const toggleGuides = document.getElementById('toggle-guides');
+      if (toggleGuides) {
+        toggleGuides.addEventListener('click', () => {
+          const next = !this.storage.getSettings().guides;
+          this.storage.updateSetting('guides', next);
+          this.ui.applyToggleVisual('toggle-guides', next);
+          this.audio.playClick();
+        });
+      }
+
+      const toggleReduced = document.getElementById('toggle-reduced-motion');
+      if (toggleReduced) {
+        toggleReduced.addEventListener('click', () => {
+          const next = !this.storage.getSettings().reducedMotion;
+          this.storage.updateSetting('reducedMotion', next);
+          this.ui.applyToggleVisual('toggle-reduced-motion', next);
+          this.ui.applyAccessibilityClasses();
+          this.audio.playClick();
+        });
+      }
+
       // Two-step Reset Progress
       const btnReset = document.getElementById('btn-reset-progress');
       const confirmGroup = document.getElementById('reset-confirm-group');
@@ -180,6 +201,23 @@
       });
 
       // HUD Buttons
+      const btnMute = document.getElementById('btn-hud-mute');
+      if (btnMute) {
+        btnMute.addEventListener('click', (e) => {
+          e.currentTarget.blur();
+          this.toggleQuickMute();
+        });
+      }
+
+      const btnHint = document.getElementById('btn-hud-hint');
+      if (btnHint) {
+        btnHint.addEventListener('click', (e) => {
+          e.currentTarget.blur();
+          this.audio.playClick();
+          this.showHint();
+        });
+      }
+
       document.getElementById('btn-hud-restart').addEventListener('click', (e) => {
         e.currentTarget.blur();
         this.audio.playClick();
@@ -705,6 +743,23 @@
       this.lastStatusNote = msg;
       this.statusNoteTimer = duration;
       this.ui.setStatusMessage(msg, tone);
+    }
+
+    showHint() {
+      if (!this.level) return;
+      this.showTransientStatus(`HINT: ${this.level.hint}`, 'normal', 4.5);
+    }
+
+    toggleQuickMute() {
+      const s = this.storage.getSettings();
+      const anyOn = s.sound || s.music;
+      const next = !anyOn;
+      this.storage.updateSetting('sound', next);
+      this.storage.updateSetting('music', next);
+      this.audio.syncMusicState();
+      this.ui.updateMuteButton();
+      if (next) this.audio.playClick();
+      this.showTransientStatus(next ? 'Foundry audio enabled.' : 'Foundry audio muted.', 'normal', 1.6);
     }
 
     // ==================== MAIN LOOP & GAMEPLAY UPDATE ====================
