@@ -12,6 +12,7 @@
   class LightBeam {
     constructor() {
       this.segments = [];
+      this.reflectionPoints = [];
       this.pulseTime = 0;
     }
 
@@ -22,12 +23,14 @@
     trace(levelState, dt) {
       this.pulseTime += dt;
       this.segments.length = 0;
+      this.reflectionPoints.length = 0;
 
       for (const m of levelState.mirrors) m.litThisFrame = false;
       for (const r of levelState.receivers) r.active = false;
       for (const s of levelState.slags) s.hitThisFrame = false;
 
       const queue = [];
+      const visitedRays = new Set();
       for (const em of levelState.emitters) {
         if (!em.enabled) continue;
         const rad = em.angle * DEG_TO_RAD;
@@ -46,6 +49,10 @@
       while (queue.length > 0 && this.segments.length < maxSegments) {
         const ray = queue.shift();
         if (ray.depth > maxBounces) continue;
+
+        const rayKey = `${Math.round(ray.ox)},${Math.round(ray.oy)},${Math.round(ray.dx * 100)},${Math.round(ray.dy * 100)}`;
+        if (visitedRays.has(rayKey)) continue;
+        visitedRays.add(rayKey);
 
         let closest = null;
 
