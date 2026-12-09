@@ -39,11 +39,17 @@
       this.hudReceiversCount = document.getElementById('hud-receivers-count');
       this.hudTime = document.getElementById('hud-time');
       this.hudMoves = document.getElementById('hud-moves');
+      this.hudPar = document.getElementById('hud-par');
+      this.hudParBox = this.hudPar ? this.hudPar.closest('.hud-par-box') : null;
       this.hudLives = document.getElementById('hud-lives');
       this.hudStatusStrip = document.getElementById('hud-status-strip');
       this.hudStatusText = document.getElementById('hud-status-text');
+      this.hudSelectedChip = document.getElementById('hud-selected-chip');
+      this.hudMuteBtn = document.getElementById('btn-hud-mute');
+      this.hudMuteLabel = document.getElementById('hud-mute-label');
 
       this.focusedButtonIndex = 0;
+      this.lastTriggerEl = null;
     }
 
     showState(state) {
@@ -178,9 +184,47 @@
       this.hudLevelNum.textContent = `LEVEL ${level.id}`;
       this.hudLevelName.textContent = level.name;
       this.hudLevelDiff.textContent = `DIFFICULTY: ${level.difficulty.toUpperCase()}`;
+      if (this.hudPar) {
+        this.hudPar.textContent = `${level.parMoves} / ${formatTime(level.parTime)}`;
+      }
       document.getElementById('pause-level-label').textContent = `LEVEL ${level.id} — ${level.name}`;
       this.setStatusMessage(level.hint, 'normal');
+      this.updateMuteButton();
       this.updateHUD(level, player, 0, 0);
+    }
+
+    updateMuteButton() {
+      if (!this.hudMuteBtn) return;
+      const soundOn = this.storage.getSettings().sound;
+      const musicOn = this.storage.getSettings().music;
+      const anyAudio = soundOn || musicOn;
+      this.hudMuteBtn.classList.toggle('is-muted', !anyAudio);
+      this.hudMuteBtn.setAttribute('aria-pressed', String(!anyAudio));
+      if (this.hudMuteLabel) {
+        this.hudMuteLabel.textContent = anyAudio ? 'AUDIO' : 'MUTED';
+      }
+    }
+
+    updateSelectedChip(obj) {
+      if (!this.hudSelectedChip) return;
+      if (!obj) {
+        this.hudSelectedChip.textContent = 'SEL: NONE';
+        return;
+      }
+      if (typeof obj.rotation === 'number') {
+        const flags = [];
+        if (obj.isSplitter) flags.push('SPLIT');
+        if (obj.switchLocked) flags.push('LOCK');
+        if (!obj.active) flags.push('OFFLINE');
+        if (obj.coupledTargets && obj.coupledTargets.length) flags.push('GEAR');
+        const suffix = flags.length ? ` [${flags.join('/')}]` : '';
+        this.hudSelectedChip.textContent = `SEL: ${obj.id} · ${obj.rotation}°${suffix}`;
+      } else {
+        const state = obj.timedDuration > 0 && obj.isOn
+          ? `${obj.timeRemaining.toFixed(1)}s`
+          : (obj.isOn ? 'ON' : 'OFF');
+        this.hudSelectedChip.textContent = `SEL: ${obj.label} · ${state}`;
+      }
     }
 
     updateHUD(level, player, energyPct, litCount) {
@@ -189,6 +233,9 @@
       this.hudReceiversCount.textContent = `RECEIVERS: ${litCount} / ${level.receivers.length}`;
       this.hudTime.textContent = formatTime(player.elapsedTime);
       this.hudMoves.textContent = String(player.moves);
+      if (this.hudParBox) {
+        this.hudParBox.classList.toggle('is-over-par', player.moves > level.parMoves);
+      }
 
       if (this.hudLives.childElementCount !== player.maxLives) {
         this.hudLives.innerHTML = '';
