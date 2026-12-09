@@ -1250,9 +1250,57 @@ a:focus-visible {
 
 /* Bottom Controls Footer */
 .hud-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   padding: 7px 16px;
   background: linear-gradient(180deg, #0e131d 0%, #090c13 100%);
   border-top: 1px solid rgba(128, 152, 184, 0.2);
+}
+
+.hud-touch-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ctrl-action-btn {
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(56, 232, 255, 0.32);
+  background: rgba(18, 28, 44, 0.92);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ctrl-action-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 12px rgba(56, 232, 255, 0.25);
+}
+
+.ctrl-action-btn:active {
+  transform: scale(0.96);
+}
+
+.ctrl-action-primary {
+  border-color: rgba(255, 170, 43, 0.55);
+  background: linear-gradient(180deg, rgba(255, 134, 38, 0.35), rgba(164, 58, 12, 0.42));
+  color: var(--solar-gold);
+}
+
+.ctrl-action-primary:hover {
+  border-color: var(--solar-gold);
+  color: #fffbe6;
+  box-shadow: 0 0 14px rgba(255, 175, 58, 0.4);
 }
 
 .controls-strip {
