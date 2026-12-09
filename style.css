@@ -1516,10 +1516,6 @@ kbd {
 
 /* ==================== RESPONSIVE DESIGN (LAPTOP, TABLET & MOBILE) ==================== */
 @media (max-width: 1120px) {
-  .hud-par-box {
-    display: none;
-  }
-
   .hud-icon-btn span {
     display: none;
   }
@@ -1582,7 +1578,11 @@ kbd {
   }
 
   .hud-stat {
-    padding: 3px 7px;
+    padding: 3px 6px;
+  }
+
+  .hud-par-box .hud-stat-val {
+    font-size: 0.72rem;
   }
 
   .hud-status-strip {
@@ -1595,7 +1595,17 @@ kbd {
   }
 
   .hud-bottom {
-    padding: 6px 10px;
+    padding: 5px 8px;
+  }
+
+  .hud-touch-actions {
+    gap: 5px;
+  }
+
+  .ctrl-action-btn {
+    padding: 5px 7px;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
   }
 
   .controls-strip {
