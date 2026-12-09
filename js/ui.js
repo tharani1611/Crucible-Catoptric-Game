@@ -59,10 +59,12 @@
         const shouldShow = key === state || (isGameOverlay && key === GAME_STATES.PLAYING);
         if (shouldShow) {
           el.hidden = false;
+          el.setAttribute('aria-hidden', String(isGameOverlay && key === GAME_STATES.PLAYING));
           requestAnimationFrame(() => el.classList.add('screen-active'));
         } else {
           el.classList.remove('screen-active');
           el.hidden = true;
+          el.setAttribute('aria-hidden', 'true');
         }
       }
 
@@ -78,12 +80,18 @@
         this.refreshSettingsUI();
       }
 
+      this.applyAccessibilityClasses();
       this.focusedButtonIndex = 0;
       if (state !== GAME_STATES.PLAYING) {
         this.updateButtonFocusVisuals(state);
       } else {
         document.querySelectorAll('.is-focused').forEach((el) => el.classList.remove('is-focused'));
       }
+    }
+
+    applyAccessibilityClasses() {
+      const s = this.storage.getSettings();
+      document.body.classList.toggle('reduced-motion', Boolean(s.reducedMotion));
     }
 
     refreshMenuTelemetry() {
@@ -306,6 +314,16 @@
       if (btns.length === 0) return;
       this.focusedButtonIndex = (this.focusedButtonIndex + dir + btns.length) % btns.length;
       this.updateButtonFocusVisuals(state);
+    }
+
+    syncFocusFromElement(state, targetEl) {
+      const btns = this.getNavigableButtons(state);
+      const idx = btns.indexOf(targetEl);
+      if (idx !== -1) {
+        this.focusedButtonIndex = idx;
+        document.querySelectorAll('.is-focused').forEach((el) => el.classList.remove('is-focused'));
+        btns[idx].classList.add('is-focused');
+      }
     }
 
     updateButtonFocusVisuals(state) {
