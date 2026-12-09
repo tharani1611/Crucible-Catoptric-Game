@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crucible Catoptric — Browser Test Suite</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0a0f18;
+      color: #e9f2ff;
+      font-family: Consolas, 'Cascadia Mono', monospace;
+      line-height: 1.5;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      color: #38e8ff;
+      letter-spacing: 0.08em;
+    }
+    #summary {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 232, 255, 0.35);
+      background: #101826;
+      font-weight: 700;
+    }
+    #summary.pass { border-color: #29f09f; color: #29f09f; }
+    #summary.fail { border-color: #ff3e4e; color: #ff6e7a; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    li {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #121a28;
+      border-left: 4px solid #38e8ff;
+      font-size: 0.88rem;
+    }
+    li.pass { border-left-color: #29f09f; }
+    li.fail { border-left-color: #ff3e4e; background: #261218; color: #ffc6cc; }
+  </style>
+</head>
+<body>
+  <h1>CRUCIBLE CATOPTRIC — AUTOMATED BROWSER TEST SUITE</h1>
+  <div id="summary">Running tests...</div>
+  <ul id="results"></ul>
+
+  <script defer src="../js/constants.js"></script>
+  <script defer src="../js/math.js"></script>
+  <script defer src="../js/storage.js"></script>
+  <script defer src="../js/audio.js"></script>
+  <script defer src="../js/particles.js"></script>
+  <script defer src="../js/entities/mirror.js"></script>
+  <script defer src="../js/entities/switch.js"></script>
+  <script defer src="../js/entities/receiver.js"></script>
+  <script defer src="../js/entities/slag.js"></script>
+  <script defer src="../js/beam.js"></script>
+  <script defer src="../js/player.js"></script>
+  <script defer src="../js/levels.js"></script>
+  <script defer src="test-suite.js"></script>
+</body>
+</html>
