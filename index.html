@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#app" class="skip-link">Skip to Crucible Catoptric Interface</a>
   <!-- Animated Foundry Backdrop for Menu Screens -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <div class="ambient-vignette" aria-hidden="true"></div>
 
-  <div id="app" class="app-shell">
+  <div id="app" class="app-shell" tabindex="-1">
     <!-- ==================== MAIN MENU ==================== -->
     <section id="screen-menu" class="screen screen-active" aria-label="Main Menu">
       <div class="menu-stage">
@@ -47,20 +48,20 @@
           <p class="game-subtitle">Master the Light. Control the Heat.</p>
 
           <nav class="menu-actions" aria-label="Primary Navigation">
-            <button id="btn-play" class="btn btn-primary menu-btn" data-action="play">
+            <button type="button" id="btn-play" class="btn btn-primary menu-btn" data-action="play">
               <span class="btn-glyph glyph-play">&#9654;</span>
               <span class="btn-label">PLAY</span>
               <span class="btn-tag" id="play-level-tag">LVL 1</span>
             </button>
-            <button id="btn-level-select" class="btn btn-secondary menu-btn btn-accent-cyan" data-action="level-select">
+            <button type="button" id="btn-level-select" class="btn btn-secondary menu-btn btn-accent-cyan" data-action="level-select">
               <span class="btn-glyph glyph-levels">&#9638;</span>
               <span class="btn-label">LEVEL SELECT</span>
             </button>
-            <button id="btn-how-to-play" class="btn btn-secondary menu-btn btn-accent-emerald" data-action="how-to-play">
+            <button type="button" id="btn-how-to-play" class="btn btn-secondary menu-btn btn-accent-emerald" data-action="how-to-play">
               <span class="btn-glyph glyph-manual">&#9728;</span>
               <span class="btn-label">HOW TO PLAY</span>
             </button>
-            <button id="btn-settings" class="btn btn-secondary menu-btn btn-accent-violet" data-action="settings">
+            <button type="button" id="btn-settings" class="btn btn-secondary menu-btn btn-accent-violet" data-action="settings">
               <span class="btn-glyph glyph-settings">&#9881;</span>
               <span class="btn-label">SETTINGS</span>
             </button>
@@ -92,7 +93,7 @@
             <div class="section-eyebrow">FOUNDRY SECTORS</div>
             <h2 class="subscreen-title">LEVEL SELECT</h2>
           </div>
-          <button class="btn btn-ghost back-btn" data-back="menu">
+          <button type="button" class="btn btn-ghost back-btn" data-back="menu">
             &#8592; MAIN MENU
           </button>
         </header>
@@ -111,7 +112,7 @@
             <div class="section-eyebrow">OPERATOR MANUAL</div>
             <h2 class="subscreen-title">HOW TO PLAY</h2>
           </div>
-          <button class="btn btn-ghost back-btn" data-back="menu">
+          <button type="button" class="btn btn-ghost back-btn" data-back="menu">
             &#8592; MAIN MENU
           </button>
         </header>
@@ -195,7 +196,7 @@
             <div class="section-eyebrow">SYSTEM CONFIGURATION</div>
             <h2 class="subscreen-title">SETTINGS</h2>
           </div>
-          <button class="btn btn-ghost back-btn" data-back="menu">
+          <button type="button" class="btn btn-ghost back-btn" data-back="menu">
             &#8592; MAIN MENU
           </button>
         </header>
@@ -308,7 +309,7 @@
       <!-- Responsive 16:9 Canvas Stage -->
       <main id="canvas-stage" class="canvas-stage">
         <div id="canvas-frame" class="canvas-frame">
-          <canvas id="game-canvas"></canvas>
+          <canvas id="game-canvas" aria-label="Crucible Catoptric Interactive Foundry Puzzle Board"></canvas>
         </div>
       </main>
 
