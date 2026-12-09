@@ -1511,7 +1511,17 @@ kbd {
   width: 100%;
 }
 
-/* ==================== RESPONSIVE DESIGN (LAPTOP & TABLET) ==================== */
+/* ==================== RESPONSIVE DESIGN (LAPTOP, TABLET & MOBILE) ==================== */
+@media (max-width: 1120px) {
+  .hud-par-box {
+    display: none;
+  }
+
+  .hud-icon-btn span {
+    display: none;
+  }
+}
+
 @media (max-width: 980px) {
   .hud-top {
     flex-wrap: wrap;
@@ -1528,15 +1538,15 @@ kbd {
     flex-basis: 100%;
     max-width: none;
   }
-
-  .hud-icon-btn span {
-    display: none;
-  }
 }
 
 @media (max-width: 680px) {
+  .screen {
+    padding: 12px;
+  }
+
   .menu-panel {
-    padding: 28px 22px 22px;
+    padding: 24px 18px 18px;
   }
 
   .menu-telemetry {
@@ -1545,7 +1555,7 @@ kbd {
   }
 
   .subscreen-container {
-    padding: 20px 18px;
+    padding: 18px 14px;
   }
 
   .subscreen-header {
@@ -1558,9 +1568,48 @@ kbd {
     align-items: flex-start;
   }
 
+  .hud-top {
+    padding: 6px 10px;
+    gap: 6px 8px;
+  }
+
+  .hud-right {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hud-stat {
+    padding: 3px 7px;
+  }
+
+  .hud-status-strip {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+  }
+
+  .canvas-stage {
+    padding: 6px 8px;
+  }
+
+  .hud-bottom {
+    padding: 6px 10px;
+  }
+
   .controls-strip {
-    gap: 6px 12px;
-    font-size: 0.66rem;
+    display: none;
+  }
+
+  .modal-card {
+    padding: 22px 18px;
+  }
+
+  .modal-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-actions-grid .btn-primary,
+  .modal-actions-grid .modal-span-2 {
+    grid-column: span 1;
   }
 }
 
@@ -1590,5 +1639,10 @@ kbd {
 
   .menu-btn {
     padding: 10px 16px;
+  }
+
+  .hud-bottom {
+    padding: 5px 12px;
+    gap: 4px;
   }
 }
