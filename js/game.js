@@ -43,6 +43,8 @@
       this.level = null;
       this.hoveredObj = null;
       this.hoverPoint = null;
+      this.floorCacheCanvas = null;
+      this.floorCacheLevelId = null;
       this.winPendingTimer = 0;
       this.coreRestoreTimer = 0;
       this.isCoreSequence = false;
@@ -1267,49 +1269,71 @@
       ctx.restore();
     }
 
-    renderFoundryFloor(ctx, effectsEnabled) {
+    ensureFloorCache() {
+      if (this.floorCacheCanvas && this.floorCacheLevelId === this.level.id) {
+        return this.floorCacheCanvas;
+      }
+      const cache = this.floorCacheCanvas || document.createElement('canvas');
+      cache.width = LOGICAL_WIDTH;
+      cache.height = LOGICAL_HEIGHT;
+      const fctx = cache.getContext('2d');
+
       // Rich tempered steel-slate foundry background gradient (clean contrast for beams & slag)
-      const bg = ctx.createRadialGradient(640, 350, 90, 640, 360, 820);
+      const bg = fctx.createRadialGradient(640, 350, 90, 640, 360, 820);
       bg.addColorStop(0, '#223149');
       bg.addColorStop(0.55, '#162033');
       bg.addColorStop(1, '#0d1422');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+      fctx.fillStyle = bg;
+      fctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
       // Subtle brushed steel plating bands
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.015)';
+      fctx.fillStyle = 'rgba(255, 255, 255, 0.015)';
       for (let py = 64; py < LOGICAL_HEIGHT; py += 128) {
-        ctx.fillRect(0, py, LOGICAL_WIDTH, 64);
+        fctx.fillRect(0, py, LOGICAL_WIDTH, 64);
       }
 
       // Clean industrial steel floor grid
-      ctx.strokeStyle = 'rgba(130, 175, 225, 0.08)';
-      ctx.lineWidth = 1;
+      fctx.strokeStyle = 'rgba(130, 175, 225, 0.08)';
+      fctx.lineWidth = 1;
       for (let x = 0; x <= LOGICAL_WIDTH; x += 64) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, LOGICAL_HEIGHT);
-        ctx.stroke();
+        fctx.beginPath();
+        fctx.moveTo(x, 0);
+        fctx.lineTo(x, LOGICAL_HEIGHT);
+        fctx.stroke();
       }
       for (let y = 0; y <= LOGICAL_HEIGHT; y += 64) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(LOGICAL_WIDTH, y);
-        ctx.stroke();
+        fctx.beginPath();
+        fctx.moveTo(0, y);
+        fctx.lineTo(LOGICAL_WIDTH, y);
+        fctx.stroke();
       }
 
-      // Background industrial pipes & balanced warm/cool corner atmosphere
-      ctx.save();
-      ctx.strokeStyle = '#243147';
-      ctx.lineWidth = 14;
+      // Background industrial pipes
+      fctx.strokeStyle = '#243147';
+      fctx.lineWidth = 14;
       for (const pipe of this.level.decorPipes) {
-        ctx.beginPath();
-        ctx.moveTo(pipe.x1, pipe.y1);
-        ctx.lineTo(pipe.x2, pipe.y2);
-        ctx.stroke();
+        fctx.beginPath();
+        fctx.moveTo(pipe.x1, pipe.y1);
+        fctx.lineTo(pipe.x2, pipe.y2);
+        fctx.stroke();
       }
+
+      // Crisp steel-cyan outer chamber frame
+      fctx.strokeStyle = 'rgba(72, 210, 255, 0.28)';
+      fctx.lineWidth = 4;
+      fctx.strokeRect(10, 10, LOGICAL_WIDTH - 20, LOGICAL_HEIGHT - 20);
+
+      this.floorCacheCanvas = cache;
+      this.floorCacheLevelId = this.level.id;
+      return cache;
+    }
+
+    renderFoundryFloor(ctx, effectsEnabled) {
+      const floorImg = this.ensureFloorCache();
+      ctx.drawImage(floorImg, 0, 0);
 
       if (effectsEnabled) {
+        ctx.save();
         const heatPulse = 0.075 + 0.03 * Math.sin(this.ambientTime * 1.8);
         const ventLeft = ctx.createRadialGradient(40, 690, 10, 40, 690, 290);
         ventLeft.addColorStop(0, `rgba(255, 118, 36, ${heatPulse * 2.1})`);
@@ -1322,13 +1346,8 @@
         ventRight.addColorStop(1, 'rgba(56, 214, 255, 0)');
         ctx.fillStyle = ventRight;
         ctx.fillRect(940, 0, 340, 320);
+        ctx.restore();
       }
-
-      // Crisp steel-cyan outer chamber frame
-      ctx.strokeStyle = 'rgba(72, 210, 255, 0.28)';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(10, 10, LOGICAL_WIDTH - 20, LOGICAL_HEIGHT - 20);
-      ctx.restore();
     }
 
     renderConduitsAndCouplings(ctx) {
