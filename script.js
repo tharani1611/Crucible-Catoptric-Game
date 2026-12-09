@@ -6,24 +6,10 @@
 (() => {
   'use strict';
 
-  // Logical coordinate system for gameplay canvas (16:9 aspect ratio)
-  const LOGICAL_WIDTH = 1280;
-  const LOGICAL_HEIGHT = 720;
-
-  const GAME_STATES = {
-    MENU: 'MENU',
-    LEVEL_SELECT: 'LEVEL_SELECT',
-    HOW_TO_PLAY: 'HOW_TO_PLAY',
-    SETTINGS: 'SETTINGS',
-    PLAYING: 'PLAYING',
-    PAUSED: 'PAUSED',
-    LEVEL_COMPLETE: 'LEVEL_COMPLETE',
-    GAME_OVER: 'GAME_OVER',
-    FINAL_VICTORY: 'FINAL_VICTORY'
-  };
+  const NS = window.CrucibleCatoptric;
+  const { LOGICAL_WIDTH, LOGICAL_HEIGHT, GAME_STATES, DEG_TO_RAD } = NS;
 
   // ==================== MATH & GEOMETRY UTILITIES ====================
-  const DEG_TO_RAD = Math.PI / 180;
 
   function normalizeDeg(deg) {
     return ((deg % 360) + 360) % 360;
