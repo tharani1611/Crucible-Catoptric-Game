@@ -402,7 +402,7 @@
             return;
           }
 
-          if (key === 'Escape') {
+          if (key === 'Escape' || key === 'p' || key === 'P') {
             evt.preventDefault();
             this.audio.playClick();
             this.setState(GAME_STATES.PAUSED);
@@ -416,8 +416,31 @@
             return;
           }
 
-          if (key === ' ' || key === 'Spacebar') {
+          if (key === 'h' || key === 'H') {
             evt.preventDefault();
+            this.audio.playClick();
+            this.showHint();
+            return;
+          }
+
+          if (key === 'm' || key === 'M') {
+            evt.preventDefault();
+            this.toggleQuickMute();
+            return;
+          }
+
+          if (key === 'Tab') {
+            evt.preventDefault();
+            this.cycleInteractiveSelection(evt.shiftKey ? -1 : 1);
+            return;
+          }
+
+          if (key === ' ' || key === 'Spacebar' || key === 'e' || key === 'E' ||
+              (key === 'Enter' && (!document.activeElement || document.activeElement.tagName !== 'BUTTON'))) {
+            evt.preventDefault();
+            if (document.activeElement && document.activeElement.tagName === 'BUTTON') {
+              document.activeElement.blur();
+            }
             const obj = this.getSelectedInteractive();
             if (obj) {
               this.interactWithObject(obj, evt.shiftKey ? -45 : 45);
