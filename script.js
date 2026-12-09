@@ -20,24 +20,7 @@
     drawRoundedRect
   } = NS.math;
 
-  const { StorageManager, AudioManager, ParticleSystem, Mirror, Switch, Receiver, SlagHazard, LightBeam } = NS;
-
-  // ==================== 5. PLAYER STATE ====================
-  class Player {
-    constructor() {
-      this.reset(3);
-    }
-
-    reset(maxLives = 3) {
-      this.maxLives = maxLives;
-      this.lives = maxLives;
-      this.moves = 0;
-      this.elapsedTime = 0;
-      this.selectedObjectIndex = 0;
-      this.slagContactTime = 0;
-      this.slagGraceCooldown = 0;
-    }
-  }
+  const { StorageManager, AudioManager, ParticleSystem, Mirror, Switch, Receiver, SlagHazard, LightBeam, Player } = NS;
 
   // ==================== 6. LEVEL MANAGER (ALL 5 HAND-CRAFTED LEVELS) ====================
   class LevelManager {
