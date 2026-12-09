@@ -374,10 +374,10 @@
         <h2 id="pause-title" class="modal-title">PAUSED</h2>
         <p class="modal-desc" id="pause-level-label">LEVEL 1 — FIRST IGNITION</p>
         <div class="modal-actions">
-          <button id="btn-pause-resume" class="btn btn-primary modal-btn">RESUME</button>
-          <button id="btn-pause-restart" class="btn btn-secondary modal-btn">RESTART</button>
-          <button id="btn-pause-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
-          <button id="btn-pause-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+          <button type="button" id="btn-pause-resume" class="btn btn-primary modal-btn">RESUME</button>
+          <button type="button" id="btn-pause-restart" class="btn btn-secondary modal-btn">RESTART</button>
+          <button type="button" id="btn-pause-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button type="button" id="btn-pause-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
         </div>
       </div>
     </div>
@@ -387,11 +387,13 @@
       <div class="modal-card modal-complete">
         <div class="modal-eyebrow">SOLAR RESONANCE ACHIEVED</div>
         <h2 id="complete-title" class="modal-title">LEVEL COMPLETE!</h2>
+        <div id="complete-record-badge" class="record-badge" hidden>NEW PERSONAL BEST</div>
         <div id="complete-stars" class="stars-display" aria-label="Performance Stars">
           <span class="star">&#9733;</span>
           <span class="star">&#9733;</span>
           <span class="star">&#9733;</span>
         </div>
+        <p class="modal-par-note" id="complete-par-note">PAR TARGET: 2 MOVES &bull; 00:15</p>
         <div class="stats-grid">
           <div class="stat-box">
             <span class="stat-label">ENERGY</span>
@@ -411,10 +413,10 @@
           </div>
         </div>
         <div class="modal-actions modal-actions-grid">
-          <button id="btn-complete-next" class="btn btn-primary modal-btn">NEXT LEVEL</button>
-          <button id="btn-complete-replay" class="btn btn-secondary modal-btn">REPLAY</button>
-          <button id="btn-complete-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
-          <button id="btn-complete-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+          <button type="button" id="btn-complete-next" class="btn btn-primary modal-btn modal-span-2">NEXT LEVEL</button>
+          <button type="button" id="btn-complete-replay" class="btn btn-secondary modal-btn">REPLAY</button>
+          <button type="button" id="btn-complete-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button type="button" id="btn-complete-menu" class="btn btn-ghost modal-btn modal-span-2">MAIN MENU</button>
         </div>
       </div>
     </div>
@@ -426,9 +428,9 @@
         <h2 id="gameover-title" class="modal-title danger-text">SYSTEM FAILURE</h2>
         <p class="modal-desc failure-quote">"The heat balance has collapsed."</p>
         <div class="modal-actions">
-          <button id="btn-fail-retry" class="btn btn-primary modal-btn">RETRY</button>
-          <button id="btn-fail-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
-          <button id="btn-fail-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+          <button type="button" id="btn-fail-retry" class="btn btn-primary modal-btn">RETRY</button>
+          <button type="button" id="btn-fail-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button type="button" id="btn-fail-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
         </div>
       </div>
     </div>
@@ -438,6 +440,7 @@
       <div class="modal-card modal-victory">
         <div class="modal-eyebrow gold-text">ALL FOUNDRY SECTORS ONLINE</div>
         <h2 id="victory-title" class="modal-title gold-text">CRUCIBLE CORE RESTORED</h2>
+        <div id="victory-record-badge" class="record-badge" hidden>NEW CORE RECORD</div>
         <p class="modal-desc">The central smelting reactor blazes at full catoptric equilibrium. You have mastered both light and molten heat.</p>
         <div id="victory-stars" class="stars-display">
           <span class="star">&#9733;</span>
@@ -463,9 +466,9 @@
           </div>
         </div>
         <div class="modal-actions">
-          <button id="btn-victory-replay" class="btn btn-primary modal-btn">REPLAY CORE</button>
-          <button id="btn-victory-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
-          <button id="btn-victory-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
+          <button type="button" id="btn-victory-replay" class="btn btn-primary modal-btn">REPLAY CORE</button>
+          <button type="button" id="btn-victory-levels" class="btn btn-secondary modal-btn">LEVEL SELECT</button>
+          <button type="button" id="btn-victory-menu" class="btn btn-ghost modal-btn">MAIN MENU</button>
         </div>
       </div>
     </div>
