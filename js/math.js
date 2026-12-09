@@ -136,6 +136,27 @@
     return { t, x: ox + dx * t, y: oy + dy * t, nx: hitNx, ny: hitNy };
   }
 
+  /**
+   * Draws a rounded rectangle path with fallback for browsers lacking ctx.roundRect.
+   */
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + w - radius, y);
+    ctx.arcTo(x + w, y, x + w, y + radius, radius);
+    ctx.lineTo(x + w, y + h - radius);
+    ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
+    ctx.lineTo(x + radius, y + h);
+    ctx.arcTo(x, y + h, x, y + h - radius, radius);
+    ctx.lineTo(x, y + radius);
+    ctx.arcTo(x, y, x + radius, y, radius);
+    ctx.closePath();
+  }
+
   NS.math = {
     normalizeDeg,
     shortestAngleDelta,
@@ -144,6 +165,7 @@
     lerp,
     intersectRaySegment,
     intersectRayCircle,
-    intersectRayRect
+    intersectRayRect,
+    drawRoundedRect
   };
 })();

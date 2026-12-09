@@ -16,7 +16,8 @@
     lerp,
     intersectRaySegment,
     intersectRayCircle,
-    intersectRayRect
+    intersectRayRect,
+    drawRoundedRect
   } = NS.math;
 
   // ==================== 1. STORAGE MANAGER ====================
@@ -749,7 +750,7 @@
         const bx = clamp(this.x - tw / 2, 8, LOGICAL_WIDTH - tw - 8);
         const by = this.y - this.size - 32 < 8 ? this.y + this.size + 14 : this.y - this.size - 32;
         ctx.beginPath();
-        ctx.roundRect(bx, by, tw, 20, 4);
+        drawRoundedRect(ctx, bx, by, tw, 20, 4);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#e8f7ff';
@@ -820,7 +821,7 @@
 
       // Base industrial console housing
       ctx.beginPath();
-      ctx.roundRect(-this.radius, -this.radius, this.radius * 2, this.radius * 2, 8);
+      drawRoundedRect(ctx, -this.radius, -this.radius, this.radius * 2, this.radius * 2, 8);
       const baseGrad = ctx.createLinearGradient(-this.radius, -this.radius, this.radius, this.radius);
       baseGrad.addColorStop(0, '#263142');
       baseGrad.addColorStop(1, '#121823');
@@ -1102,7 +1103,7 @@
       if (!this.active) {
         // Dormant / Vented Slag Grate (SAFE)
         ctx.beginPath();
-        ctx.roundRect(-hw, -hh, this.w, this.h, 8);
+        drawRoundedRect(ctx, -hw, -hh, this.w, this.h, 8);
         ctx.fillStyle = this.isPreWarning ? 'rgba(72, 30, 16, 0.75)' : 'rgba(14, 20, 30, 0.78)';
         ctx.fill();
         ctx.lineWidth = 1.8;
@@ -1145,7 +1146,7 @@
       glowGrad.addColorStop(1, 'rgba(65, 16, 6, 0.95)');
 
       ctx.beginPath();
-      ctx.roundRect(-hw, -hh, this.w, this.h, 8);
+      drawRoundedRect(ctx, -hw, -hh, this.w, this.h, 8);
       ctx.fillStyle = glowGrad;
       ctx.fill();
       ctx.lineWidth = 2;
@@ -1165,7 +1166,7 @@
       for (const [cx, cy, cw, ch] of chunks) {
         if (cw > 6 && ch > 6) {
           ctx.beginPath();
-          ctx.roundRect(cx, cy, cw, ch, 4);
+          drawRoundedRect(ctx, cx, cy, cw, ch, 4);
           ctx.fill();
           ctx.strokeStyle = 'rgba(255, 130, 40, 0.55)';
           ctx.lineWidth = 1;
@@ -3262,7 +3263,7 @@
           wg.addColorStop(1, '#151c28');
           ctx.fillStyle = wg;
           ctx.beginPath();
-          ctx.roundRect(rx, ry, w.w, w.h, 6);
+          drawRoundedRect(ctx, rx, ry, w.w, w.h, 6);
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.strokeStyle = '#475975';
@@ -3327,7 +3328,7 @@
         og.addColorStop(1, '#1e2736');
         ctx.fillStyle = og;
         ctx.beginPath();
-        ctx.roundRect(-obs.w / 2, -obs.h / 2, obs.w, obs.h, 5);
+        drawRoundedRect(ctx, -obs.w / 2, -obs.h / 2, obs.w, obs.h, 5);
         ctx.fill();
         ctx.lineWidth = 2;
         ctx.strokeStyle = '#8fa6c9';
