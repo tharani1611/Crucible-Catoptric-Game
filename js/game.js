@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    CRUCIBLE CATOPTRIC — Main Game Loop, Input & Canvas Rendering Controller
    ========================================================================== */
 
@@ -584,7 +584,7 @@
           obj.lockFlash = 1;
           this.audio.playLockedClunk();
           this.showTransientStatus(
-            `${obj.id} is actuator-locked â€” toggle Switch ${obj.controlledBySwitch} to rotate it!`,
+            `${obj.id} is actuator-locked \u2014 toggle Switch ${obj.controlledBySwitch} to rotate it!`,
             'warning',
             2.4
           );
@@ -594,7 +594,7 @@
           obj.lockFlash = 1;
           this.audio.playLockedClunk();
           this.showTransientStatus(
-            `${obj.id} is offline â€” toggle Switch ${obj.controlledBySwitch} to deploy it!`,
+            `${obj.id} is offline \u2014 toggle Switch ${obj.controlledBySwitch} to deploy it!`,
             'warning',
             2.4
           );
@@ -612,12 +612,12 @@
             }
           }
           this.showTransientStatus(
-            `Rotated ${obj.id} (${obj.rotation}Â°) â€” Coupled gear rotated ${obj.coupledTargets.join(', ')}!`,
+            `Rotated ${obj.id} (${obj.rotation}\u00b0) \u2014 Coupled gear rotated ${obj.coupledTargets.join(', ')}!`,
             'normal',
             2.2
           );
         } else {
-          this.showTransientStatus(`Mirror ${obj.id} aligned to ${obj.rotation}Â°.`, 'normal', 1.6);
+          this.showTransientStatus(`Mirror ${obj.id} aligned to ${obj.rotation}\u00b0.`, 'normal', 1.6);
         }
 
         this.player.moves += 1;
@@ -692,7 +692,7 @@
         );
       } else {
         this.showTransientStatus(
-          `Timed Switch ${sw.label} expired â€” circuit reverted!`,
+          `Timed Switch ${sw.label} expired \u2014 circuit reverted!`,
           'warning',
           2.2
         );
@@ -810,7 +810,7 @@
         if (this.player.slagGraceCooldown <= 0) {
           this.player.slagContactTime += dt;
           this.audio.playWarning();
-          this.ui.setStatusMessage('WARNING: BEAM CONTACTING COOLING SLAG â€” REDIRECT IMMEDIATELY!', 'warning');
+          this.ui.setStatusMessage('WARNING: BEAM CONTACTING COOLING SLAG \u2014 REDIRECT IMMEDIATELY!', 'warning');
 
           if (effects) {
             for (const s of this.level.slags) {
@@ -825,7 +825,7 @@
             return;
           }
         } else {
-          this.ui.setStatusMessage('THERMAL VENT COOLDOWN â€” REDIRECT BEAM AWAY FROM SLAG!', 'warning');
+          this.ui.setStatusMessage('THERMAL VENT COOLDOWN \u2014 REDIRECT BEAM AWAY FROM SLAG!', 'warning');
         }
       } else {
         this.player.slagContactTime = Math.max(0, this.player.slagContactTime - dt * 3.0);
@@ -848,7 +848,7 @@
           this.isCoreSequence = true;
           this.coreRestoreTimer = 3.2;
           this.audio.playCoreRestored();
-          this.ui.setStatusMessage('CRUCIBLE CORE RESTORED â€” ALL SOLAR CHANNELS AT 100%!', 'success');
+          this.ui.setStatusMessage('CRUCIBLE CORE RESTORED \u2014 ALL SOLAR CHANNELS AT 100%!', 'success');
           if (effects) {
             this.particles.spawnRing(640, 360, 240, '#ffe97d', 1.0);
             this.particles.spawnBurst(640, 360, 65, '#ffe57a', 80, 310, 1.35, 3.8);
@@ -856,7 +856,7 @@
         } else {
           this.winPendingTimer = 0.65;
           this.audio.playLevelComplete();
-          this.ui.setStatusMessage('SOLAR RESONANCE LOCKED â€” 100% ENERGY!', 'success');
+          this.ui.setStatusMessage('SOLAR RESONANCE LOCKED \u2014 100% ENERGY!', 'success');
           if (effects) {
             for (const rec of this.level.receivers) {
               this.particles.spawnRing(rec.x, rec.y, 96, '#ffe97d', 0.55);
@@ -1001,7 +1001,7 @@
         ctx.fillStyle = 'rgba(130, 232, 255, 0.55)';
         ctx.font = 'bold 13px Consolas, monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('CLICK MIRROR M1 TO ROTATE 45Â°  -->  AIM BEAM AT RECEIVER R1', 640, 686);
+        ctx.fillText('CLICK MIRROR M1 TO ROTATE 45\u00b0  -->  AIM BEAM AT RECEIVER R1', 640, 686);
         ctx.restore();
       }
 
@@ -1582,7 +1582,7 @@
 
           ctx.fillStyle = '#8ad6ff';
           ctx.font = 'bold 10px Consolas, monospace';
-          ctx.fillText(`${rot}Â°`, 144, 64);
+          ctx.fillText(`${rot}\u00b0`, 144, 64);
         } else if (kind === 'beam') {
           ctx.strokeStyle = '#ffe078';
           ctx.lineWidth = 3;
