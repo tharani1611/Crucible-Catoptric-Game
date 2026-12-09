@@ -133,6 +133,7 @@
           const mirror = closest.obj;
           if (closest.dot < -0.015) {
             mirror.litThisFrame = true;
+            this.reflectionPoints.push({ x: closest.x, y: closest.y, isSplitter: mirror.isSplitter });
             const dDotN = ray.dx * closest.nx + ray.dy * closest.ny;
             let rx = ray.dx - 2 * dDotN * closest.nx;
             let ry = ray.dy - 2 * dDotN * closest.ny;
@@ -225,15 +226,32 @@
         const dy = seg.y2 - seg.y1;
         const len = Math.hypot(dx, dy);
         if (len > 16) {
+          const ux = dx / len;
+          const uy = dy / len;
           const spacing = 46;
           const offset = (this.pulseTime * 150) % spacing;
           ctx.fillStyle = '#ffffff';
           for (let d = offset; d < len; d += spacing) {
-            const px = seg.x1 + (dx / len) * d;
-            const py = seg.y1 + (dy / len) * d;
+            const px = seg.x1 + ux * d;
+            const py = seg.y1 + uy * d;
             ctx.beginPath();
             ctx.arc(px, py, 2.2 * boost, 0, Math.PI * 2);
             ctx.fill();
+          }
+
+          // Subtle directional flow chevron at segment midpoint
+          if (len > 90) {
+            const mx = seg.x1 + ux * (len * 0.5);
+            const my = seg.y1 + uy * (len * 0.5);
+            const nx = -uy;
+            const ny = ux;
+            ctx.beginPath();
+            ctx.moveTo(mx - ux * 5 + nx * 4, my - uy * 5 + ny * 4);
+            ctx.lineTo(mx + ux * 4, my + uy * 4);
+            ctx.lineTo(mx - ux * 5 - nx * 4, my - uy * 5 - ny * 4);
+            ctx.strokeStyle = 'rgba(255, 250, 224, 0.72)';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
           }
         }
 
