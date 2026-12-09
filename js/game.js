@@ -1815,16 +1815,28 @@
     }
 
     renderTutorialCanvases() {
-      const t = this.ambientTime;
+      const t = this.storage.getSettings().reducedMotion ? 0 : this.ambientTime;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = 220;
+      const h = 120;
+
       for (const canvas of this.tutCanvases) {
+        const targetW = Math.floor(w * dpr);
+        const targetH = Math.floor(h * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
         const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
         const kind = canvas.getAttribute('data-demo');
 
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = '#090d15';
         ctx.fillRect(0, 0, w, h);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
 
         if (kind === 'mirror') {
           const step = Math.floor(t * 0.8) % 2;
@@ -1957,6 +1969,7 @@
           ctx.fillStyle = '#ffd97a';
           ctx.fillText('R: RESTART  |  ESC: PAUSE', w / 2, 90);
         }
+        ctx.restore();
       }
     }
   }
