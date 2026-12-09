@@ -257,11 +257,19 @@
       this.hudStatusStrip.classList.toggle('is-success', tone === 'success');
     }
 
-    showLevelComplete(stars, timeSec, score, moves, hasNext) {
+    showLevelComplete(stars, timeSec, score, moves, hasNext, parInfo = null, isNewRecord = false) {
       document.getElementById('complete-energy').textContent = '100%';
       document.getElementById('complete-time').textContent = formatTime(timeSec);
       document.getElementById('complete-score').textContent = String(score);
       document.getElementById('complete-moves').textContent = String(moves);
+
+      const recBadge = document.getElementById('complete-record-badge');
+      if (recBadge) recBadge.hidden = !isNewRecord;
+
+      const parNote = document.getElementById('complete-par-note');
+      if (parNote && parInfo) {
+        parNote.textContent = `PAR TARGET: ${parInfo.parMoves} MOVES \u2022 ${formatTime(parInfo.parTime)}`;
+      }
 
       const starEls = document.querySelectorAll('#complete-stars .star');
       starEls.forEach((el, idx) => {
@@ -272,10 +280,13 @@
       nextBtn.hidden = !hasNext;
     }
 
-    showFinalVictory(stars, timeSec, score) {
+    showFinalVictory(stars, timeSec, score, isNewRecord = false) {
       document.getElementById('victory-time').textContent = formatTime(timeSec);
       document.getElementById('victory-score').textContent = String(score);
       document.getElementById('victory-total-stars').textContent = `${this.storage.getTotalStars()} / ${this.levelManager.getCount() * 3}`;
+
+      const recBadge = document.getElementById('victory-record-badge');
+      if (recBadge) recBadge.hidden = !isNewRecord;
 
       const starEls = document.querySelectorAll('#victory-stars .star');
       starEls.forEach((el, idx) => {
