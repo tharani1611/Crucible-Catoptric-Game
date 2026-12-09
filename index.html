@@ -307,15 +307,25 @@
             <span class="hud-stat-label">MOVES</span>
             <span class="hud-stat-val" id="hud-moves">0</span>
           </div>
+          <div class="hud-stat hud-par-box" title="Target Par for 3-Star Efficiency">
+            <span class="hud-stat-label">PAR</span>
+            <span class="hud-stat-val" id="hud-par">2 / 00:15</span>
+          </div>
           <div class="hud-stat hud-lives-box">
             <span class="hud-stat-label">LIVES</span>
             <div class="lives-pips" id="hud-lives" aria-label="Remaining Lives"></div>
           </div>
           <div class="hud-actions">
-            <button id="btn-hud-restart" class="hud-icon-btn" title="Restart Level (R)" aria-label="Restart Level">
+            <button type="button" id="btn-hud-mute" class="hud-icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound" aria-pressed="false">
+              &#128266; <span id="hud-mute-label">AUDIO</span>
+            </button>
+            <button type="button" id="btn-hud-hint" class="hud-icon-btn" title="Show Sector Hint (H)" aria-label="Show Sector Hint">
+              &#10067; <span>HINT</span>
+            </button>
+            <button type="button" id="btn-hud-restart" class="hud-icon-btn" title="Restart Level (R)" aria-label="Restart Level">
               &#8635; <span>RESTART</span>
             </button>
-            <button id="btn-hud-pause" class="hud-icon-btn" title="Pause Game (ESC)" aria-label="Pause Game">
+            <button type="button" id="btn-hud-pause" class="hud-icon-btn" title="Pause Game (ESC)" aria-label="Pause Game">
               &#10074;&#10074; <span>PAUSE</span>
             </button>
           </div>
@@ -326,6 +336,7 @@
       <div id="hud-status-strip" class="hud-status-strip" role="status" aria-live="polite">
         <span class="status-indicator"></span>
         <span id="hud-status-text">Align parabolic mirrors to guide the sunbeam into all solar receivers.</span>
+        <span id="hud-selected-chip" class="selected-chip" aria-label="Selected Interactive Object">SEL: M1 · 135&deg;</span>
       </div>
 
       <!-- Responsive 16:9 Canvas Stage -->
