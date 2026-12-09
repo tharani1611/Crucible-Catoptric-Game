@@ -207,7 +207,7 @@
               <h3>Sound Effects</h3>
               <p>Mechanical servos, switch relays, optical chimes, and slag alarms.</p>
             </div>
-            <button id="toggle-sound" class="toggle-btn is-on" role="switch" aria-checked="true">
+            <button type="button" id="toggle-sound" class="toggle-btn is-on" role="switch" aria-checked="true">
               <span class="toggle-knob"></span>
               <span class="toggle-label">ON</span>
             </button>
@@ -218,7 +218,7 @@
               <h3>Ambient Foundry Music</h3>
               <p>Procedural atmospheric synthesizer drone generated via Web Audio API.</p>
             </div>
-            <button id="toggle-music" class="toggle-btn is-on" role="switch" aria-checked="true">
+            <button type="button" id="toggle-music" class="toggle-btn is-on" role="switch" aria-checked="true">
               <span class="toggle-knob"></span>
               <span class="toggle-label">ON</span>
             </button>
@@ -229,9 +229,31 @@
               <h3>Visual Effects</h3>
               <p>Heat haze shimmer, dense slag embers, beam glow, and screen shake.</p>
             </div>
-            <button id="toggle-effects" class="toggle-btn is-on" role="switch" aria-checked="true">
+            <button type="button" id="toggle-effects" class="toggle-btn is-on" role="switch" aria-checked="true">
               <span class="toggle-knob"></span>
               <span class="toggle-label">ON</span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Optical Alignment Guides</h3>
+              <p>Display mirror reflection normal guides and gear-coupling direction cues on selection.</p>
+            </div>
+            <button type="button" id="toggle-guides" class="toggle-btn is-on" role="switch" aria-checked="true">
+              <span class="toggle-knob"></span>
+              <span class="toggle-label">ON</span>
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3>Reduced Motion</h3>
+              <p>Minimize background animations, panel transitions, and screen shake.</p>
+            </div>
+            <button type="button" id="toggle-reduced-motion" class="toggle-btn" role="switch" aria-checked="false">
+              <span class="toggle-knob"></span>
+              <span class="toggle-label">OFF</span>
             </button>
           </div>
 
@@ -241,10 +263,10 @@
               <p>Clear unlocked levels, best scores, and best times stored in your browser.</p>
             </div>
             <div class="reset-controls">
-              <button id="btn-reset-progress" class="btn btn-danger">RESET PROGRESS</button>
+              <button type="button" id="btn-reset-progress" class="btn btn-danger">RESET PROGRESS</button>
               <div id="reset-confirm-group" class="reset-confirm-group" hidden>
-                <button id="btn-reset-confirm" class="btn btn-danger">CONFIRM WIPE</button>
-                <button id="btn-reset-cancel" class="btn btn-ghost">CANCEL</button>
+                <button type="button" id="btn-reset-confirm" class="btn btn-danger">CONFIRM WIPE</button>
+                <button type="button" id="btn-reset-cancel" class="btn btn-ghost">CANCEL</button>
               </div>
             </div>
           </div>
