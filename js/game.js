@@ -1027,31 +1027,30 @@
     finalizeWin() {
       const lvl = this.level;
       const elapsed = this.player.elapsedTime;
-      const moves = Math.max(1, this.player.moves);
-      const lives = this.player.lives;
+      const { score, stars } = this.player.calculateScoreAndStars(lvl);
 
-      const baseScore = lvl.id * 1000;
-      const timeBonus = Math.max(0, Math.round((lvl.parTime * 2.5 - elapsed) * 18));
-      const efficiencyRatio = Math.min(1.0, lvl.parMoves / moves);
-      const efficiencyBonus = Math.round(efficiencyRatio * 1000);
-      const livesBonus = lives * 400;
-      const score = baseScore + timeBonus + efficiencyBonus + livesBonus;
-
-      let stars = 1;
-      if (lives === lvl.maxLives && moves <= lvl.parMoves + 3 && elapsed <= lvl.parTime * 1.8) {
-        stars = 3;
-      } else if (lives >= Math.max(1, lvl.maxLives - 1) && moves <= lvl.parMoves + 8) {
-        stars = 2;
-      }
-
-      this.storage.recordLevelWin(lvl.id, score, elapsed, stars, this.levelManager.getCount());
+      const { isNewBestScore, isNewBestTime } = this.storage.recordLevelWin(
+        lvl.id,
+        score,
+        elapsed,
+        stars,
+        this.levelManager.getCount()
+      );
       this.ui.refreshMenuTelemetry();
 
       if (lvl.id === this.levelManager.getCount()) {
-        this.ui.showFinalVictory(stars, elapsed, score);
+        this.ui.showFinalVictory(stars, elapsed, score, isNewBestScore || isNewBestTime);
         this.setState(GAME_STATES.FINAL_VICTORY);
       } else {
-        this.ui.showLevelComplete(stars, elapsed, score, this.player.moves, true);
+        this.ui.showLevelComplete(
+          stars,
+          elapsed,
+          score,
+          this.player.moves,
+          true,
+          { parMoves: lvl.parMoves, parTime: lvl.parTime },
+          isNewBestScore || isNewBestTime
+        );
         this.setState(GAME_STATES.LEVEL_COMPLETE);
       }
     }
@@ -1062,8 +1061,9 @@
       const effects = this.storage.getSettings().effects;
       ctx.save();
 
-      // Screen shake
-      if (effects && this.screenShake > 0.2) {
+      // Screen shake (respects reducedMotion setting)
+      const allowShake = effects && !this.storage.getSettings().reducedMotion;
+      if (allowShake && this.screenShake > 0.2) {
         const sx = (Math.random() - 0.5) * this.screenShake * 2;
         const sy = (Math.random() - 0.5) * this.screenShake * 2;
         ctx.translate(sx, sy);
@@ -1101,8 +1101,9 @@
 
       // 9. Parabolic Mirrors
       const selectedObj = this.getSelectedInteractive();
+      const showGuides = this.storage.getSettings().guides;
       for (const m of this.level.mirrors) {
-        m.render(ctx, m === selectedObj, m === this.hoveredObj, effects);
+        m.render(ctx, m === selectedObj, m === this.hoveredObj, effects, showGuides);
       }
 
       // 10. Mechanical Switches
