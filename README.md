@@ -29,15 +29,6 @@ No backend server, database, or external runtime framework is required—the ent
 
 ---
 
-## How to Run
-
-No build tools, package managers, or backend servers are required:
-
-1. Open `index.html` directly in any modern browser (Chrome, Edge, Firefox, or Safari).
-2. Progress, best scores, best times, stars, and settings are saved automatically in `localStorage`.
-
----
-
 ## Technologies Used
 
 - **HTML5** (semantic landmarks, ARIA live regions, inline SVG favicon)
@@ -128,3 +119,35 @@ Each sector awards **1 to 3 Stars** based on remaining lives, move efficiency vs
 3. **LEVEL 3 — SLAG CIRCUIT** (*Medium*, Par: 7 moves / `00:45`): Adds crystal beam-splitter mirrors, twin receivers, blast gates, and moving slag hazards.
 4. **LEVEL 4 — FURNACE NETWORK** (*Medium-Hard*, Par: 8 moves / `01:05`): Adds gear-coupled mirrors that turn partner mirrors, switch-vented hazards, timed slag cycles, and multiple valid reflection paths.
 5. **LEVEL 5 — CRUCIBLE CORE** (*Hard*, Par: 14 moves / `01:40`): Central reactor puzzle combining 7 mirrors, 4 switches (including a timed surge switch), deployable mirrors, moving obstacles, moving/timed/static slag, and the **"CRUCIBLE CORE RESTORED"** finale.
+
+---
+
+## How to Run Locally
+
+Crucible Catoptric is **100% frontend-only**—no build tools, package managers, databases, or backend servers are required:
+
+1. Clone or download this repository.
+2. Open `index.html` directly in any modern browser (Chrome, Edge, Firefox, or Safari).
+   - Classic `<script defer>` tags are used instead of ES module imports so the game runs cleanly even over the `file://` protocol.
+   - Optionally, you may serve the folder with any static HTTP file server and open `index.html`.
+3. Progress, best scores, best times, stars, and preferences persist automatically in browser `localStorage`.
+
+---
+
+## Running Browser Tests
+
+1. Open `tests/test.html` in a browser (directly via `file://` or a static preview).
+2. The zero-dependency test runner executes 23 automated checks covering:
+   - Angle normalization and analytic ray-segment/circle/rect intersections
+   - Mirror, Switch, Receiver, and SlagHazard entity behavior
+   - Ray reflection, crystal splitting, blast-gate blocking, and splitter deduplication
+   - End-to-end solver verification for all 5 campaign levels
+   - `localStorage` sanitization and score/star efficiency calculations
+
+---
+
+## Future Improvements
+
+- Optional chromatic dispersion prisms that split solar beams into wavelength-tuned receiver channels.
+- Custom browser-only sector sandbox / level editor exporting shareable JSON codes via `localStorage` or URL hash.
+- Additional bonus foundry sectors unlocked after restoring the Crucible Core.
