@@ -348,10 +348,18 @@
 
       <!-- Bottom Controls Bar (Zero Canvas Overlap) -->
       <footer class="hud-bottom">
+        <div class="hud-touch-actions" aria-label="Selected Object Controls">
+          <button type="button" id="btn-ctrl-prev" class="ctrl-action-btn" title="Select Previous Object (Shift+Tab)">&#9664; PREV</button>
+          <button type="button" id="btn-ctrl-ccw" class="ctrl-action-btn" title="Rotate Selected -45° (Q)">&#8634; &minus;45&deg;</button>
+          <button type="button" id="btn-ctrl-cw" class="ctrl-action-btn ctrl-action-primary" title="Rotate +45° or Toggle Switch (SPACE / E)">&#8635; +45&deg; / ACTIVATE</button>
+          <button type="button" id="btn-ctrl-next" class="ctrl-action-btn" title="Select Next Object (Tab)">NEXT &#9654;</button>
+        </div>
         <div class="controls-strip">
-          <span class="ctrl-item"><kbd>CLICK</kbd> / <kbd>SPACE</kbd> Rotate +45&deg; / Toggle Switch</span>
-          <span class="ctrl-item"><kbd>R-CLICK</kbd> / <kbd>Q</kbd> Rotate &minus;45&deg;</span>
-          <span class="ctrl-item"><kbd>WASD</kbd> / <kbd>ARROWS</kbd> Select Object</span>
+          <span class="ctrl-item"><kbd>CLICK</kbd> / <kbd>SPACE</kbd> / <kbd>E</kbd> +45&deg; / Toggle</span>
+          <span class="ctrl-item"><kbd>R-CLICK</kbd> / <kbd>Q</kbd> &minus;45&deg;</span>
+          <span class="ctrl-item"><kbd>WASD</kbd> / <kbd>ARROWS</kbd> / <kbd>TAB</kbd> Select</span>
+          <span class="ctrl-item"><kbd>H</kbd> Hint</span>
+          <span class="ctrl-item"><kbd>M</kbd> Mute</span>
           <span class="ctrl-item"><kbd>R</kbd> Restart</span>
           <span class="ctrl-item"><kbd>ESC</kbd> Pause</span>
         </div>
