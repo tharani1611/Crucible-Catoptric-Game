@@ -23,12 +23,16 @@
   --molten-glow: rgba(255, 118, 28, 0.45);
 
   --emerald: #29f09f;
+  --violet: #c680ff;
   --danger: #ff3e4e;
   --danger-glow: rgba(255, 62, 78, 0.45);
 
+  --focus-ring: 0 0 0 2px #07090e, 0 0 0 4px rgba(56, 232, 255, 0.85);
+  --chip-bg: rgba(16, 26, 42, 0.92);
+
   --text-primary: #eef4ff;
   --text-secondary: #95a5bd;
-  --text-muted: #5d6e87;
+  --text-muted: #70829e;
 
   --font-display: 'Bahnschrift', 'Segoe UI', 'Roboto Condensed', system-ui, sans-serif;
   --font-mono: 'Consolas', 'Cascadia Mono', 'Courier New', monospace;
