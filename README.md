@@ -38,30 +38,52 @@ No build tools, package managers, or backend servers are required:
 
 ---
 
-## Project Structure
+## Technologies Used
+
+- **HTML5** (semantic landmarks, ARIA live regions, inline SVG favicon)
+- **CSS3** (custom properties, responsive CSS Grid/Flexbox, reduced-motion media support)
+- **Vanilla JavaScript (ES6+)** (classic `<script defer>` modules compatible with both `file://` and `http://`)
+- **HTML5 Canvas 2D API** (DPR-scaled rendering, offscreen floor caching, additive particle glow)
+- **Web Audio API** (procedural SFX and ambient synthesizer drone)
+- **Browser `localStorage` API** (client-side campaign & preference persistence)
+
+**Architecture Note:** Crucible Catoptric is strictly **frontend-only** and does **not** use or require any backend server, REST/GraphQL API, or database.
+
+---
+
+## Project Folder Structure
 
 ```text
 Crucible Catoptric/
-│
-├── index.html   # Menus, Level Select, Tutorial, Settings, HUD, and Modal Overlays
-├── style.css    # Futuristic industrial foundry styling, responsive grid, glow & transitions
-├── script.js    # Complete game engine, ray optics, audio synthesis, levels & persistence
-└── README.md    # Project overview, mechanics, controls, and architecture notes
+├── index.html                  # App shell, screens, HUD, and modal dialogs
+├── style.css                   # Industrial foundry theme, HUD, modals, responsive & a11y CSS
+├── script.js                   # Application bootstrap entry point
+├── js/
+│   ├── constants.js            # Logical dimensions, game states, palette constants
+│   ├── math.js                 # Angle helpers, ray intersections, drawRoundedRect fallback
+│   ├── storage.js              # localStorage persistence, validation & record tracking
+│   ├── audio.js                # Procedural Web Audio synthesizer & music drone
+│   ├── particles.js            # Embers, glitter stars, impact sparks & shockwave rings
+│   ├── beam.js                 # Multi-bounce & splitter ray-tracer with loop deduplication
+│   ├── player.js               # Player state and star/score efficiency calculator
+│   ├── levels.js               # 5 hand-crafted sector puzzle definitions
+│   ├── ui.js                   # Screen/modal transitions, HUD telemetry & focus sync
+│   ├── game.js                 # Main loop, input controller, floor cache & canvas rendering
+│   └── entities/
+│       ├── mirror.js           # Parabolic, splitter, switch-locked, and gear-coupled mirrors
+│       ├── switch.js           # Mechanical & timed actuator switches
+│       ├── receiver.js         # Solar collector orbs with charge rings
+│       └── slag.js             # Static, moving, timed, and switch-vented slag hazards
+├── tests/
+│   ├── test.html               # Browser test runner UI
+│   ├── test-suite.js           # Zero-dependency assertion & runner harness
+│   ├── math.test.js            # Math & analytic ray-intersection tests
+│   ├── entities.test.js        # Mirror, Switch, Receiver, and SlagHazard tests
+│   ├── beam.test.js            # Reflection, splitting, gate, and deduplication tests
+│   ├── levels-solver.test.js   # End-to-end solver tests for all 5 campaign levels
+│   └── storage-score.test.js   # Storage sanitization and star/score tests
+└── README.md                   # Project documentation
 ```
-
-### JavaScript Architecture (`script.js`)
-- `StorageManager`: `localStorage` persistence for level unlocks, completion stars, best scores, best times, and audio/visual settings.
-- `AudioManager`: Zero-asset procedural sound effects and ambient foundry synthesizer drone using the Web Audio API.
-- `ParticleSystem`: Ambient rising embers, beam sparks, slag eruption particles, and core restoration bursts.
-- `Mirror`: 45° incremental parabolic reflectors (`0°`–`315°`), crystal beam splitters, actuator-locked mounts, floor-deployable mirrors, and gear-coupled mirror cascades.
-- `Switch`: Mechanical toggles and timed pressure switches with visual ON/OFF indicators and power conduits.
-- `Receiver`: Solar collector orbs with smooth charge gauges (`0%`–`100%`) and spinning turbine rings.
-- `SlagHazard`: Static, switch-vented, timed-cycle, and rail-moving molten slag crusts with heat haze and thermal surge warnings.
-- `LightBeam`: Analytic multi-bounce and beam-splitting ray-casting solver with animated golden-white energy motes.
-- `Player`: Tracks lives, moves, elapsed time, active keyboard selection, and slag thermal contact timers.
-- `LevelManager`: Defines all 5 progressive puzzle levels.
-- `UIManager`: Manages screen/modal transitions, HUD updates, keyboard button navigation, and level cards.
-- `Game`: Coordinates the `requestAnimationFrame` loop, responsive 16:9 canvas sizing, mouse/keyboard input, and win/loss sequences.
 
 ---
 
